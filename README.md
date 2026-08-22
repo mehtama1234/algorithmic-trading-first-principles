@@ -17,6 +17,7 @@ The course starts from one small trading system:
 - `index.html` is the main interactive course document.
 - `ml4t-code-first-principles.html` is a chapter-by-chapter code reading map for the cloned `machine-learning-for-trading` repository.
 - `ml4t-deep-code-tutorial.html` is the detailed tutorial pass with code objects, notebook order, deep reading notes, and review checks for all 27 ML4T chapters.
+- `ml4t-source-derived-tutorial.html` is generated from the cloned repo's chapter README files plus Python/notebook inventory, with section maps and notebook-by-notebook study notes.
 - `lessons/01-market-object.md` introduces bars, quotes, venues, and tradable state.
 - `lessons/02-signal-to-order.md` separates forecast, intent, order type, and fill.
 - `lessons/03-backtest-accounting.md` builds PnL, costs, slippage, and drawdown.

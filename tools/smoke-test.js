@@ -10,6 +10,7 @@ const requiredFiles = [
   "REVIEW.md",
   "ml4t-code-first-principles.html",
   "ml4t-deep-code-tutorial.html",
+  "ml4t-source-derived-tutorial.html",
   "styles.css",
   "app.js",
   "lessons/01-market-object.md",
@@ -55,12 +56,16 @@ for (const lesson of requiredFiles.filter((file) => file.startsWith("lessons/"))
 
 const ml4t = fs.readFileSync(path.join(root, "ml4t-code-first-principles.html"), "utf8");
 const deepMl4t = fs.readFileSync(path.join(root, "ml4t-deep-code-tutorial.html"), "utf8");
+const sourceMl4t = fs.readFileSync(path.join(root, "ml4t-source-derived-tutorial.html"), "utf8");
 for (const chapter of Array.from({ length: 27 }, (_, index) => String(index + 1).padStart(2, "0"))) {
   if (!ml4t.includes(`<span>${chapter}</span>`)) {
     errors.push(`ML4T guide missing chapter ${chapter}`);
   }
   if (!deepMl4t.includes(`<span>${chapter}</span>`)) {
     errors.push(`Deep ML4T tutorial missing chapter ${chapter}`);
+  }
+  if (!sourceMl4t.includes(`>${chapter}_`) && !sourceMl4t.includes(`>${chapter}</a>`)) {
+    errors.push(`Source-derived ML4T tutorial missing chapter ${chapter}`);
   }
 }
 

@@ -426,6 +426,14 @@ td:last-child {
   font-size: 14px;
 }
 
+.notebook-panel {
+  overflow-x: auto;
+}
+
+.notebook-panel table {
+  min-width: 820px;
+}
+
 @media (max-width: 920px) {
   .rail {
     position: static;
