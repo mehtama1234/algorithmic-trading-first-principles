@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ML4T Code First Principles</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="rail" aria-label="ML4T chapter navigation">
+      <div class="brand">
+        <span class="mark">ML</span>
+        <span>ML4T Code Map</span>
+      </div>
+      <nav>
+        <a href="#frame">Frame</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#part-data">Data</a>
+        <a href="#part-research">Research</a>
+        <a href="#part-models">Models</a>
+        <a href="#part-strategy">Strategy</a>
+        <a href="#part-ai">Advanced AI</a>
+        <a href="#part-production">Production</a>
+        <a href="#study">Study Plan</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="frame" class="hero">
+        <div>
+          <p class="eyebrow">Code reading map</p>
+          <h1>Read Machine Learning for Trading as one executable trading system.</h1>
+          <p>
+            The cloned repository is not just a set of notebooks. It is a
+            research-to-production pipeline: define a tradable question, build
+            point-in-time data, create labels and features, train models, cross
+            the evidence boundary, simulate strategy behavior, add costs and
+            risk, then deploy and monitor.
+          </p>
+          <a class="primary-link" href="#workflow">Start with the object flow</a>
+        </div>
+        <div class="market-board" aria-label="ML4T code object flow">
+          <div class="ticker-strip">
+            <span>source repo</span>
+            <span>27 chapters</span>
+            <span>case studies</span>
+            <span>live controls</span>
+          </div>
+          <div class="flow-row">
+            <div>data</div>
+            <div>features</div>
+            <div>model</div>
+            <div>strategy</div>
+            <div>production</div>
+          </div>
+          <div class="chart" aria-hidden="true">
+            <span style="height: 32%"></span>
+            <span style="height: 46%"></span>
+            <span style="height: 52%"></span>
+            <span style="height: 63%"></span>
+            <span style="height: 71%"></span>
+            <span style="height: 58%"></span>
+            <span style="height: 76%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 84%"></span>
+            <span style="height: 79%"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="band">
+        <div class="section-head">
+          <p class="eyebrow">First principle</p>
+          <h2>The Code Is An Evidence Machine</h2>
+          <p>
+            A trading model is not trusted because the algorithm is impressive.
+            It is trusted only if every object between raw data and live capital
+            can be inspected, reproduced, and falsified.
+          </p>
+        </div>
+        <div class="grid three">
+          <article class="panel">
+            <h3>1. Observability</h3>
+            <p>What did the strategy know at decision time, and what was still unknowable?</p>
+          </article>
+          <article class="panel">
+            <h3>2. Learning Task</h3>
+            <p>What label, horizon, universe, and loss function define the prediction problem?</p>
+          </article>
+          <article class="panel">
+            <h3>3. Evidence Boundary</h3>
+            <p>Where does exploration stop, and where does sealed evaluation begin?</p>
+          </article>
+          <article class="panel">
+            <h3>4. Strategy Translation</h3>
+            <p>How does a score become a position, an order, a fill, and a portfolio?</p>
+          </article>
+          <article class="panel">
+            <h3>5. Friction</h3>
+            <p>What happens after transaction costs, slippage, liquidity, borrow, and turnover?</p>
+          </article>
+          <article class="panel">
+            <h3>6. Operation</h3>
+            <p>How is decay detected, how is risk capped, and when does the system stop?</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="part-data" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Part I</p>
+          <h2>Financial Data: Define The World Before Modeling It</h2>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>01</span>
+            <h3>The Process Is Your Edge</h3>
+            <p><b>Code object:</b> regime notebooks for factor and macro behavior.</p>
+            <p><b>First-principles read:</b> trading edge starts as process control, not model choice.</p>
+            <p><b>Inspect:</b> `01_process_is_edge/factor_regimes.py`, `macro_regimes.py`.</p>
+          </article>
+          <article class="chapter-card">
+            <span>02</span>
+            <h3>The Financial Data Universe</h3>
+            <p><b>Code object:</b> equities, ETFs, futures, options, crypto, FX, storage, and data-quality notebooks.</p>
+            <p><b>First-principles read:</b> a price series is a definition plus timestamps, adjustments, identifiers, and revisions.</p>
+            <p><b>Inspect:</b> data quality, point-in-time validation, survivorship checks, storage benchmarks.</p>
+          </article>
+          <article class="chapter-card">
+            <span>03</span>
+            <h3>Market Microstructure</h3>
+            <p><b>Code object:</b> ITCH parsing, limit-order-book reconstruction, TAQ, information bars.</p>
+            <p><b>First-principles read:</b> trades and quotes are event streams before they become bars.</p>
+            <p><b>Inspect:</b> `limit_orderbook.py`, ITCH lifecycle, Lee-Ready, bar sampling.</p>
+          </article>
+          <article class="chapter-card">
+            <span>04</span>
+            <h3>Fundamental And Alternative Data</h3>
+            <p><b>Code object:</b> SEC filings, XBRL, entity resolution, macro, on-chain, prediction markets.</p>
+            <p><b>First-principles read:</b> non-price data must be aligned to release time and entity identity.</p>
+            <p><b>Inspect:</b> filing explorer, Form 4, XBRL fundamentals, macro alignment.</p>
+          </article>
+          <article class="chapter-card">
+            <span>05</span>
+            <h3>Synthetic Financial Data</h3>
+            <p><b>Code object:</b> classical simulation, TimeGAN, Tail-GAN, Sig-CWGAN, diffusion time series.</p>
+            <p><b>First-principles read:</b> synthetic data is useful only if fidelity, utility, and privacy are tested separately.</p>
+            <p><b>Inspect:</b> generator notebooks plus `timegan_metrics.py`.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="part-research" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Part II</p>
+          <h2>Research Design: Turn A Market Idea Into A Learnable Task</h2>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>06</span>
+            <h3>Strategy Research Framework</h3>
+            <p><b>Code object:</b> idea sources, cross-validation foundations, case-study overview.</p>
+            <p><b>First-principles read:</b> define universe, schedule, cost model, and evaluation before building features.</p>
+            <p><b>Inspect:</b> `06_strategy_definition/*`.</p>
+          </article>
+          <article class="chapter-card">
+            <span>07</span>
+            <h3>Defining The Learning Task</h3>
+            <p><b>Code object:</b> preprocessing, labels, excursions, signal evaluation, IC inference, multiple testing.</p>
+            <p><b>First-principles read:</b> the label defines what the model can possibly learn.</p>
+            <p><b>Inspect:</b> label methods, MF/MA excursion, multiple-testing notebooks.</p>
+          </article>
+          <article class="chapter-card">
+            <span>08</span>
+            <h3>Financial Feature Engineering</h3>
+            <p><b>Code object:</b> return, volatility, trend, seasonality, liquidity, and stationarity features.</p>
+            <p><b>First-principles read:</b> a feature is a compressed view of past state, not a magic predictor.</p>
+            <p><b>Inspect:</b> feature notebooks and case-study feature panels.</p>
+          </article>
+          <article class="chapter-card">
+            <span>09</span>
+            <h3>Model-Based Feature Extraction</h3>
+            <p><b>Code object:</b> factor models, PCA, autoencoders, embeddings, and representation learning.</p>
+            <p><b>First-principles read:</b> learned features are transformations that need stability and economic interpretation checks.</p>
+            <p><b>Inspect:</b> decomposition and latent representation notebooks.</p>
+          </article>
+          <article class="chapter-card">
+            <span>10</span>
+            <h3>Text Feature Engineering</h3>
+            <p><b>Code object:</b> text extraction, vectorization, embeddings, financial language features.</p>
+            <p><b>First-principles read:</b> text becomes tradable only after timestamped extraction, normalization, and leakage checks.</p>
+            <p><b>Inspect:</b> NLP feature pipelines and document-to-feature conversion.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="part-models" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Part III</p>
+          <h2>Model Development: Fit Forecasts Without Mistaking Noise For Edge</h2>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>11</span>
+            <h3>The ML Pipeline</h3>
+            <p><b>Code object:</b> reusable training, prediction, registry, validation, and experiment pipeline pieces.</p>
+            <p><b>First-principles read:</b> model code is infrastructure for repeated controlled trials.</p>
+            <p><b>Inspect:</b> pipeline scripts, registry artifacts, walk-forward outputs.</p>
+          </article>
+          <article class="chapter-card">
+            <span>12</span>
+            <h3>Gradient Boosting And Advanced Tabular Models</h3>
+            <p><b>Code object:</b> XGBoost, LightGBM, CatBoost, newer tabular learners, tuning, explainability.</p>
+            <p><b>First-principles read:</b> strong tabular models still need leakage-safe splits and selection-aware evaluation.</p>
+            <p><b>Inspect:</b> training scripts, tuning notebooks, SHAP/explanation artifacts.</p>
+          </article>
+          <article class="chapter-card">
+            <span>13</span>
+            <h3>Deep Learning For Time Series</h3>
+            <p><b>Code object:</b> sequence datasets, temporal architectures, training loops, forecast evaluation.</p>
+            <p><b>First-principles read:</b> deep time-series models buy representation capacity at the cost of harder validation.</p>
+            <p><b>Inspect:</b> dataset windows, chronological splits, model comparison outputs.</p>
+          </article>
+          <article class="chapter-card">
+            <span>14</span>
+            <h3>Latent Factor Models</h3>
+            <p><b>Code object:</b> factor extraction, autoencoder-style latent structure, risk/return decomposition.</p>
+            <p><b>First-principles read:</b> latent factors are hidden coordinates that must explain behavior out of sample.</p>
+            <p><b>Inspect:</b> factor notebooks, reconstruction checks, portfolio relevance.</p>
+          </article>
+          <article class="chapter-card">
+            <span>15</span>
+            <h3>Causal Machine Learning</h3>
+            <p><b>Code object:</b> double ML, structural methods, causal sanity checks, treatment-effect framing.</p>
+            <p><b>First-principles read:</b> prediction asks what will happen; causality asks what changes if we intervene.</p>
+            <p><b>Inspect:</b> identification assumptions before estimator code.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="part-strategy" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Part IV</p>
+          <h2>Strategy Implementation: Convert Forecasts Into Capital Decisions</h2>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>16</span>
+            <h3>Strategy Simulation</h3>
+            <p><b>Code object:</b> backtests, validation resources, execution assumptions, performance reporting.</p>
+            <p><b>First-principles read:</b> a backtest is a ledger simulation, not just a vector of returns.</p>
+            <p><b>Inspect:</b> `16_strategy_simulation/resources`, validation, and strategy scripts.</p>
+          </article>
+          <article class="chapter-card">
+            <span>17</span>
+            <h3>Portfolio Construction</h3>
+            <p><b>Code object:</b> allocation, optimization, hierarchical methods, deep portfolio models.</p>
+            <p><b>First-principles read:</b> position weights are the bridge from signal quality to realized risk.</p>
+            <p><b>Inspect:</b> optimizer constraints, turnover, concentration, risk budgets.</p>
+          </article>
+          <article class="chapter-card">
+            <span>18</span>
+            <h3>Transaction Costs</h3>
+            <p><b>Code object:</b> spread, slippage, market impact, turnover, cost-aware simulation.</p>
+            <p><b>First-principles read:</b> an edge smaller than its trading friction is not an edge.</p>
+            <p><b>Inspect:</b> cost models and before/after performance deltas.</p>
+          </article>
+          <article class="chapter-card">
+            <span>19</span>
+            <h3>Risk Management</h3>
+            <p><b>Code object:</b> drawdown, VaR-like diagnostics, position limits, loss controls, stress rules.</p>
+            <p><b>First-principles read:</b> risk is an input to order sizing and stopping, not a postscript.</p>
+            <p><b>Inspect:</b> limit logic, stress scenarios, kill-switch conditions.</p>
+          </article>
+          <article class="chapter-card">
+            <span>20</span>
+            <h3>Strategy Synthesis</h3>
+            <p><b>Code object:</b> case-study integration from data and model outputs into final strategies.</p>
+            <p><b>First-principles read:</b> the real test is whether the full pipeline remains coherent end to end.</p>
+            <p><b>Inspect:</b> synthesis notebooks and final case-study diagnostics.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="part-ai" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Part V</p>
+          <h2>Advanced AI: Add Power Without Losing Auditability</h2>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>21</span>
+            <h3>RL For Execution And Hedging</h3>
+            <p><b>Code object:</b> execution and hedging environments, policies, rewards, inventory state.</p>
+            <p><b>First-principles read:</b> RL is useful when action changes future state and execution path matters.</p>
+            <p><b>Inspect:</b> state, action, reward, simulator assumptions.</p>
+          </article>
+          <article class="chapter-card">
+            <span>22</span>
+            <h3>RAG For Financial Research</h3>
+            <p><b>Code object:</b> retrieval pipelines, financial documents, answer grounding, evaluation.</p>
+            <p><b>First-principles read:</b> RAG is a source-control system for research claims.</p>
+            <p><b>Inspect:</b> chunking, metadata, retrieval evidence, answer checks.</p>
+          </article>
+          <article class="chapter-card">
+            <span>23</span>
+            <h3>Knowledge Graphs</h3>
+            <p><b>Code object:</b> entities, relationships, graph outputs, visualizations, Graph RAG.</p>
+            <p><b>First-principles read:</b> graphs make research structure explicit: who affects whom, how, and through which link.</p>
+            <p><b>Inspect:</b> graph construction, entity resolution, visualization artifacts.</p>
+          </article>
+          <article class="chapter-card">
+            <span>24</span>
+            <h3>Autonomous Agents</h3>
+            <p><b>Code object:</b> research operators, forecast traces, operator artifacts, multi-agent workflows.</p>
+            <p><b>First-principles read:</b> agents should produce auditable research artifacts, not untracked conviction.</p>
+            <p><b>Inspect:</b> prompts, tool boundaries, trace files, approval points.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="part-production" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Part VI</p>
+          <h2>Production: Keep A Strategy Alive Or Shut It Down Safely</h2>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>25</span>
+            <h3>Live Trading Systems</h3>
+            <p><b>Code object:</b> broker interfaces, order routing, reconciliation, operational checks.</p>
+            <p><b>First-principles read:</b> live trading is a state machine around orders, fills, positions, and failures.</p>
+            <p><b>Inspect:</b> execution adapters, connectivity checks, paper-to-live transitions.</p>
+          </article>
+          <article class="chapter-card">
+            <span>26</span>
+            <h3>MLOps And Governance</h3>
+            <p><b>Code object:</b> drift monitors, safe rollout, circuit breakers, feature store, MLflow registry.</p>
+            <p><b>First-principles read:</b> production failure is either technical divergence or statistical decay; diagnose them separately.</p>
+            <p><b>Inspect:</b> drift dashboards, rollout criteria, breaker state machines, registry schemas.</p>
+          </article>
+          <article class="chapter-card">
+            <span>27</span>
+            <h3>The Systematic Edge</h3>
+            <p><b>Code object:</b> the complete repo as a reusable operating system for trading research.</p>
+            <p><b>First-principles read:</b> durable edge comes from falsifiable process, clean evidence, and disciplined operation.</p>
+            <p><b>Inspect:</b> the whole chapter sequence as one lifecycle, not a menu of techniques.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="study" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Study plan</p>
+          <h2>How To Read The Code Chapter By Chapter</h2>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <h3>For each chapter</h3>
+            <div class="decision-stack">
+              <div><b>Object</b><span>What data/state does the code create?</span></div>
+              <div><b>Transformation</b><span>What changes between input and output?</span></div>
+              <div><b>Boundary</b><span>Where could leakage or selection bias enter?</span></div>
+              <div><b>Metric</b><span>What is being optimized or audited?</span></div>
+              <div><b>Failure</b><span>When should this result not be trusted?</span></div>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Source locations</h3>
+            <p>
+              Cloned source:
+              `/home/manishmehta/ui-projects/machine-learning-for-trading`
+            </p>
+            <p>
+              This guide:
+              `/home/manishmehta/ui-projects/algorithmic-trading-first-principles/ml4t-code-first-principles.html`
+            </p>
+            <p>
+              Use the source repo's chapter `README.md` files first, then open
+              the matching `.py` scripts before running notebooks.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+

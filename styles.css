@@ -151,11 +151,18 @@ p {
   align-items: center;
   min-height: 42px;
   margin-top: 8px;
+  margin-right: 8px;
   padding: 0 14px;
   border-radius: 6px;
   background: var(--ink);
   color: #fff;
   font-weight: 800;
+}
+
+.secondary-link {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
 
 .market-board,
@@ -383,6 +390,42 @@ td:last-child {
   border-color: var(--green);
 }
 
+.chapter-list {
+  display: grid;
+  gap: 14px;
+}
+
+.chapter-card {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px 18px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.chapter-card > span {
+  grid-row: span 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 850;
+}
+
+.chapter-card h3,
+.chapter-card p {
+  margin-bottom: 0;
+}
+
+.chapter-card p {
+  font-size: 14px;
+}
+
 @media (max-width: 920px) {
   .rail {
     position: static;
@@ -410,4 +453,3 @@ td:last-child {
     font-size: 38px;
   }
 }
-

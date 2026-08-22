@@ -15,6 +15,7 @@ The course starts from one small trading system:
 ## Course Files
 
 - `index.html` is the main interactive course document.
+- `ml4t-code-first-principles.html` is a chapter-by-chapter code reading map for the cloned `machine-learning-for-trading` repository.
 - `lessons/01-market-object.md` introduces bars, quotes, venues, and tradable state.
 - `lessons/02-signal-to-order.md` separates forecast, intent, order type, and fill.
 - `lessons/03-backtest-accounting.md` builds PnL, costs, slippage, and drawdown.
@@ -62,4 +63,3 @@ Run the dependency-free smoke test:
 cd /home/manishmehta/ui-projects/algorithmic-trading-first-principles
 node tools/smoke-test.js
 ```
-

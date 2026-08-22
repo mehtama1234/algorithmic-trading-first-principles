@@ -8,6 +8,7 @@ const requiredFiles = [
   "README.md",
   "WORKBOOK.md",
   "REVIEW.md",
+  "ml4t-code-first-principles.html",
   "styles.css",
   "app.js",
   "lessons/01-market-object.md",
@@ -51,10 +52,16 @@ for (const lesson of requiredFiles.filter((file) => file.startsWith("lessons/"))
   }
 }
 
+const ml4t = fs.readFileSync(path.join(root, "ml4t-code-first-principles.html"), "utf8");
+for (const chapter of Array.from({ length: 27 }, (_, index) => String(index + 1).padStart(2, "0"))) {
+  if (!ml4t.includes(`<span>${chapter}</span>`)) {
+    errors.push(`ML4T guide missing chapter ${chapter}`);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
 
 console.log("Smoke test passed");
-
