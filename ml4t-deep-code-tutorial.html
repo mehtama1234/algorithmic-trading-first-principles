@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ML4T Deep Code Tutorial</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="rail" aria-label="Deep ML4T tutorial navigation">
+      <div class="brand">
+        <span class="mark">DT</span>
+        <span>Deep Tutorial</span>
+      </div>
+      <nav>
+        <a href="#how">How To Read</a>
+        <a href="#chapters-01-05">01-05 Data</a>
+        <a href="#chapters-06-10">06-10 Research</a>
+        <a href="#chapters-11-15">11-15 Models</a>
+        <a href="#chapters-16-20">16-20 Strategy</a>
+        <a href="#chapters-21-24">21-24 AI</a>
+        <a href="#chapters-25-27">25-27 Production</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="how" class="hero">
+        <div>
+          <p class="eyebrow">Detailed code tutorial</p>
+          <h1>Read the ML4T repo as a sequence of falsifiable trading objects.</h1>
+          <p>
+            This guide is a deeper pass over the cloned repository at
+            `/home/manishmehta/ui-projects/machine-learning-for-trading`.
+            For each chapter, read the `README.md`, then the `.py` notebooks in
+            the order listed here. The goal is not to memorize APIs. The goal is
+            to see what object the code creates, what assumption it encodes, and
+            what failure it is designed to catch.
+          </p>
+          <a class="primary-link" href="ml4t-code-first-principles.html">Back to compact map</a>
+        </div>
+        <div class="market-board">
+          <div class="ticker-strip">
+            <span>object</span>
+            <span>code path</span>
+            <span>assumption</span>
+            <span>failure check</span>
+          </div>
+          <div class="flow-row">
+            <div>observe</div>
+            <div>label</div>
+            <div>fit</div>
+            <div>simulate</div>
+            <div>operate</div>
+          </div>
+          <div class="chart" aria-hidden="true">
+            <span style="height: 38%"></span>
+            <span style="height: 44%"></span>
+            <span style="height: 58%"></span>
+            <span style="height: 69%"></span>
+            <span style="height: 62%"></span>
+            <span style="height: 76%"></span>
+            <span style="height: 71%"></span>
+            <span style="height: 86%"></span>
+            <span style="height: 82%"></span>
+            <span style="height: 91%"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="section-head">
+          <p class="eyebrow">Reading rule</p>
+          <h2>Use The Same Lens On Every Chapter</h2>
+        </div>
+        <div class="grid three">
+          <article class="panel">
+            <h3>Object</h3>
+            <p>What concrete artifact does the code produce: a data table, label, feature matrix, model, order, position, graph, or monitoring event?</p>
+          </article>
+          <article class="panel">
+            <h3>Boundary</h3>
+            <p>What makes the artifact legitimate: timestamp discipline, point-in-time joins, purging, embargo, sealed holdout, cost model, or risk limit?</p>
+          </article>
+          <article class="panel">
+            <h3>Failure</h3>
+            <p>What invalidates the result: leakage, survivorship, unstable feature importance, selection bias, cost cliff, drift, or operational state mismatch?</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chapters-01-05" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Chapters 01-05</p>
+          <h2>Data And Market Reality</h2>
+          <p>The first five chapters are about defining the world correctly before any ML model touches it.</p>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>01</span>
+            <h3>The Process Is Your Edge</h3>
+            <p><b>Read code:</b> `factor_regimes.py`, then `macro_regimes.py`.</p>
+            <p><b>Tutorial:</b> Treat regime detection as a diagnostic layer, not a trading oracle. The code clusters factor returns and macro indicators to show when the environment changes.</p>
+            <p><b>Deep detail:</b> Watch how unsupervised labels are compared against volatility and drawdown rather than accepted as truth. The first-principles object is a market-state label with uncertainty.</p>
+            <p><b>Review check:</b> Can you explain what action changes when the regime flag changes?</p>
+          </article>
+          <article class="chapter-card">
+            <span>02</span>
+            <h3>The Financial Data Universe</h3>
+            <p><b>Read code:</b> equities EDA, corporate actions, futures session aggregation, futures continuous series, options Greeks, crypto premium, FX, data quality, point-in-time validation, survivorship, provider comparison, storage benchmarks.</p>
+            <p><b>Tutorial:</b> Every dataset is a contract. The chapter code shows how asset class conventions create different meanings for "price", "return", "volume", and "tradable observation".</p>
+            <p><b>Deep detail:</b> Corporate actions alter historical prices; futures need roll logic; options require expiry and Greeks; macro and vendor data need release-time discipline. Storage code is part of correctness because bad partitioning and stale updates create silent research drift.</p>
+            <p><b>Review check:</b> For any row in a feature table, can you prove the value was knowable at the decision timestamp?</p>
+          </article>
+          <article class="chapter-card">
+            <span>03</span>
+            <h3>Market Microstructure</h3>
+            <p><b>Read code:</b> `itch_message_specs.py`, `limit_orderbook.py`, ITCH parser, LOB reconstruction, order lifecycle, trading activity, intraday patterns, stylized facts, Lee-Ready, information bars, jump detection.</p>
+            <p><b>Tutorial:</b> Price is not born as OHLCV. It is built from order messages, cancellations, executions, queue state, and sampling choices.</p>
+            <p><b>Deep detail:</b> The LOB reconstruction code is the key object. It teaches that bid, ask, spread, depth, imbalance, and aggressive trade direction are state variables. Bar sampling then decides what information clock the model uses.</p>
+            <p><b>Review check:</b> Can you trace one trade from raw message to book update to feature row?</p>
+          </article>
+          <article class="chapter-card">
+            <span>04</span>
+            <h3>Fundamental And Alternative Data</h3>
+            <p><b>Read code:</b> academic characteristics, SEC filing explorer, Form 4, XBRL fundamentals, entity resolution, FRED macro, macro alignment, COT positioning, on-chain fundamentals, 13F, DeFi TVL, Kalshi, Polymarket, text extraction.</p>
+            <p><b>Tutorial:</b> Alternative data only becomes tradable after entity identity and timestamp availability are solved.</p>
+            <p><b>Deep detail:</b> SEC and macro pipelines are not just fetchers. They force you to separate filing period, filing date, release date, revision date, and extraction date. Entity resolution is the join key that prevents false signals from mismatched names.</p>
+            <p><b>Review check:</b> Can you name the timestamp used for trading availability, not just the timestamp printed in the source?</p>
+          </article>
+          <article class="chapter-card">
+            <span>05</span>
+            <h3>Synthetic Financial Data</h3>
+            <p><b>Read code:</b> classical simulation, TimeGAN, Tail-GAN, Sig-CWGAN, GT-GAN, diffusion time series, LLM tabular generation, DP-GAN, `timegan_metrics.py`.</p>
+            <p><b>Tutorial:</b> Synthetic data is a validation tool, not free extra history. It must preserve the properties your strategy depends on.</p>
+            <p><b>Deep detail:</b> Classical simulation gives a baseline; GAN and diffusion variants target temporal dependence, tails, irregularity, or privacy. The key object is the fidelity-utility-privacy scorecard, not the generated path itself.</p>
+            <p><b>Review check:</b> Does the synthetic data preserve drawdowns, tails, autocorrelation, cross-correlation, and signal utility separately?</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chapters-06-10" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Chapters 06-10</p>
+          <h2>Research Design And Features</h2>
+          <p>These chapters convert a market idea into labels and features that can be tested without fooling yourself.</p>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>06</span>
+            <h3>Strategy Research Framework</h3>
+            <p><b>Read code:</b> `01_where_ideas_come_from.py`, `02_cv_foundations.py`, `03_case_study_overview.py`.</p>
+            <p><b>Tutorial:</b> Start from the trading game: source of edge, universe, schedule, cost class, objective, baseline, and run log.</p>
+            <p><b>Deep detail:</b> The cross-validation code is the guardrail. Purging protects label overlap; embargo protects feature leakage; nested walk-forward separates tuning from estimation.</p>
+            <p><b>Review check:</b> Can you state the baseline a model must beat before looking at model results?</p>
+          </article>
+          <article class="chapter-card">
+            <span>07</span>
+            <h3>Defining The Learning Task</h3>
+            <p><b>Read code:</b> data quality diagnostics, preprocessing, label methods, MFE/MAE, signal evaluation, IC inference, multiple testing, causal sanity checks, library ecosystem.</p>
+            <p><b>Tutorial:</b> The label defines the problem. A model trained on a sloppy label is solving the wrong market game accurately.</p>
+            <p><b>Deep detail:</b> Triple-barrier labels need empirically chosen horizons and barriers; IC needs HAC-style inference; multiple-testing controls prevent the best-looking factor from being pure search luck.</p>
+            <p><b>Review check:</b> What exactly is the prediction horizon, and can two adjacent labels overlap?</p>
+          </article>
+          <article class="chapter-card">
+            <span>08</span>
+            <h3>Financial Feature Engineering</h3>
+            <p><b>Read code:</b> price-volume features, microstructure features, structural cross-instrument features, fundamentals/macro/calendar, feature selection, robustness sensitivity, event studies, case-study summary.</p>
+            <p><b>Tutorial:</b> A feature is a compressed past-state measurement tied to an economic mechanism.</p>
+            <p><b>Deep detail:</b> The chapter separates fast technical features, microstructure proxies, cross-instrument structure, and slow contextual data. Selection and robustness notebooks are where feature engineering becomes evidence rather than feature farming.</p>
+            <p><b>Review check:</b> Does the feature survive parameter perturbation, regime slicing, and event-window inspection?</p>
+          </article>
+          <article class="chapter-card">
+            <span>09</span>
+            <h3>Model-Based Feature Extraction</h3>
+            <p><b>Read code:</b> diagnostics, structural breaks, fractional differencing, Kalman filter, spectral features, path signatures, ARIMA, GARCH, HAR/rough volatility, uncertainty, HMM, Wasserstein regimes, regime-as-feature, panel features.</p>
+            <p><b>Tutorial:</b> Model-based features are not final forecasts. They are structured transformations that expose hidden state.</p>
+            <p><b>Deep detail:</b> Fractional differencing balances stationarity with memory; Kalman filters produce dynamic level/trend/surprise; GARCH and HAR turn volatility into state; regimes become probabilities that condition models rather than hard switches.</p>
+            <p><b>Review check:</b> Is the extracted state stable enough to use, and does it add information beyond simpler price-volume features?</p>
+          </article>
+          <article class="chapter-card">
+            <span>10</span>
+            <h3>Text Feature Engineering</h3>
+            <p><b>Read code:</b> Word2Vec training, asset embeddings, sentiment evolution, BERT fine-tuning, financial NER, FinBERT cross-dataset tests, news-return signals, text feature evaluation, filing text signals.</p>
+            <p><b>Tutorial:</b> Text becomes a feature only after document availability, extraction, representation, and evaluation are controlled.</p>
+            <p><b>Deep detail:</b> Static embeddings capture co-occurrence; transformers capture context; NER creates entity-linked structure; the news and filing signal notebooks test whether language features actually line up with later returns.</p>
+            <p><b>Review check:</b> Are document timestamps, release delays, and entity links explicit?</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chapters-11-15" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Chapters 11-15</p>
+          <h2>Model Development</h2>
+          <p>The model chapters are about controlled comparison, not model glamour.</p>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>11</span>
+            <h3>The ML Pipeline</h3>
+            <p><b>Read code:</b> OLS inference, regularization paths, logistic classification, nested CV/HPO, SHAP, conformal prediction, case-study insights, ML backtest intro.</p>
+            <p><b>Tutorial:</b> The pipeline turns features and labels into repeatable forecast trials with uncertainty and interpretation.</p>
+            <p><b>Deep detail:</b> OLS explains inference; Ridge/LASSO show shrinkage; nested HPO prevents tuning leakage; SHAP explains fitted models; conformal prediction attaches coverage-aware uncertainty to predictions.</p>
+            <p><b>Review check:</b> Is hyperparameter choice evaluated on data that was not used to choose it?</p>
+          </article>
+          <article class="chapter-card">
+            <span>12</span>
+            <h3>Gradient Boosting And Advanced Tabular Models</h3>
+            <p><b>Read code:</b> ensemble foundations, GBM comparison, DL vs GBM, Optuna tuning, cross-library HPO, multi-asset HPO, HPO comparison, SHAP, XAI limitations, SHAP NLP, conformal GBM, case-study insights.</p>
+            <p><b>Tutorial:</b> GBMs are the tabular workhorse because they learn nonlinear interactions while remaining operationally tractable.</p>
+            <p><b>Deep detail:</b> The chapter compares libraries and search budgets, then shows why explanation stability matters. SHAP can explain a model, but Rashomon-style instability means explanation is not proof of mechanism.</p>
+            <p><b>Review check:</b> Does the model win after identical walk-forward splits, costs, and selection controls?</p>
+          </article>
+          <article class="chapter-card">
+            <span>13</span>
+            <h3>Deep Learning For Time Series</h3>
+            <p><b>Read code:</b> core architectures, N-BEATS, transformer debate, PatchTST/iTransformer, TCN, TSMixer, Mamba SSM, image encodings, foundation models, uncertainty, library landscape, case-study insights, `dl_sequences.py`.</p>
+            <p><b>Tutorial:</b> Sequence models trade interpretability and compute for representation capacity.</p>
+            <p><b>Deep detail:</b> The chapter compares recurrence, convolution, decomposition, attention, MLP mixing, state-space models, image encodings, and foundation models. The tutorial lens is data-window construction: most DL errors start before the model sees the tensor.</p>
+            <p><b>Review check:</b> Can you trace one training example from raw time series to tensor window to prediction horizon?</p>
+          </article>
+          <article class="chapter-card">
+            <span>14</span>
+            <h3>Latent Factor Models</h3>
+            <p><b>Read code:</b> PCA sectors, eigenportfolios, yield-curve decomposition, IPCA, RP-PCA, conditional autoencoder, stochastic discount factor, supervised autoencoder, case-study insights.</p>
+            <p><b>Tutorial:</b> Latent factors compress many assets into hidden drivers that must explain risk and return out of sample.</p>
+            <p><b>Deep detail:</b> PCA teaches loadings and stability; eigenportfolios turn components into tradable portfolios; yield curves reveal level/slope/curvature; IPCA and CAE combine characteristics with latent structure.</p>
+            <p><b>Review check:</b> Are factors stable, economically interpretable, and useful after transaction costs?</p>
+          </article>
+          <article class="chapter-card">
+            <span>15</span>
+            <h3>Causal Machine Learning</h3>
+            <p><b>Read code:</b> library overview, DoWhy graph, EconML DML, crypto-regime DML, causal momentum trading, Fed BSTS, Tigramite, neural causal discovery, ADIA benchmark, case-study insights, factor-zoo validation.</p>
+            <p><b>Tutorial:</b> Causal ML asks whether changing a variable changes an outcome, not merely whether it predicts.</p>
+            <p><b>Deep detail:</b> DML separates nuisance prediction from treatment-effect estimation; DoWhy forces graph assumptions and refutations; causal discovery notebooks compare lagged dependency tools; factor-zoo validation asks which effects survive controls.</p>
+            <p><b>Review check:</b> What is the treatment, what are confounders, and which refutation would make you abandon the claim?</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chapters-16-20" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Chapters 16-20</p>
+          <h2>Strategy, Costs, Portfolio, Risk</h2>
+          <p>This is where predictions become positions and most attractive backtests die.</p>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>16</span>
+            <h3>Strategy Simulation</h3>
+            <p><b>Read code:</b> backtest first principles, futures backtesting, vectorbt, ml4t backtest, stateful strategies, framework parity, engine divergence, signal methods, performance reporting, regime analysis, Sharpe inference, DSR, RAS protocol, cost sensitivity.</p>
+            <p><b>Tutorial:</b> A backtest is a falsification engine for a trading protocol.</p>
+            <p><b>Deep detail:</b> The chapter forces you to specify timing, fill assumptions, position state, benchmark, metric set, and overfitting corrections. Framework parity and engine-divergence notebooks show why implementation details change results.</p>
+            <p><b>Review check:</b> Can you identify the exact event when a signal becomes an order and an order becomes a position?</p>
+          </article>
+          <article class="chapter-card">
+            <span>17</span>
+            <h3>Portfolio Construction</h3>
+            <p><b>Read code:</b> portfolio metrics, mean-variance optimization, robust optimization, Kelly, factor allocation evidence, HRP, conformal position sizing, library comparison, allocator comparison, DL allocation, VLSTM, DeePM regime robustness.</p>
+            <p><b>Tutorial:</b> Portfolio construction converts forecast confidence into capital weights under constraints.</p>
+            <p><b>Deep detail:</b> MVO exposes estimation error; robust optimization and HRP trade optimality for stability; Kelly shows sizing sensitivity; conformal sizing uses prediction uncertainty; deep allocators optimize portfolio objectives directly.</p>
+            <p><b>Review check:</b> Does the allocator reduce risk, or does it only amplify noisy expected returns?</p>
+          </article>
+          <article class="chapter-card">
+            <span>18</span>
+            <h3>Transaction Costs</h3>
+            <p><b>Read code:</b> cost taxonomy, spread estimation, market impact calibration, VWAP/TWAP, Almgren-Chriss, ml4t execution demo, volume participation, dynamic execution, frequency tradeoff, gross-vs-net, cost cliff, commission/slippage comparison.</p>
+            <p><b>Tutorial:</b> Costs are not a final haircut. They change which signals are tradable.</p>
+            <p><b>Deep detail:</b> Spread estimators approximate missing quotes; impact calibration turns participation into expected cost; execution algorithms control path risk; gross-vs-net and cost-cliff notebooks show how high-turnover alpha vanishes.</p>
+            <p><b>Review check:</b> At what turnover, spread, or participation rate does the strategy stop surviving?</p>
+          </article>
+          <article class="chapter-card">
+            <span>19</span>
+            <h3>Risk Management</h3>
+            <p><b>Read code:</b> VaR/CVaR, exits, MAE/MFE sizing, factor exposure, TradeSHAP diagnostics, stress testing, drift detection, ML exit signals, deep hedging, ml4t backtest risk demo, systematic risk sweep.</p>
+            <p><b>Tutorial:</b> Risk controls are decision rules that shape entries, exits, sizing, and shutdowns.</p>
+            <p><b>Deep detail:</b> Tail metrics estimate loss severity; MAE/MFE calibrates stops; factor exposure detects hidden bets; drift detection catches model decay; deep hedging learns hedges under costs; systematic sweeps test exit-rule fragility.</p>
+            <p><b>Review check:</b> Which rule fires first in a stress scenario: position cap, loss limit, drift alert, or kill switch?</p>
+          </article>
+          <article class="chapter-card">
+            <span>20</span>
+            <h3>Strategy Synthesis</h3>
+            <p><b>Read code:</b> holdout predictions, aggregate synthesis, feature evaluation, signal quality, signal-to-strategy, portfolio allocation, cost survival, regime risk, recommendations, `holdout.py`.</p>
+            <p><b>Tutorial:</b> Synthesis is the final audit: which case studies survive the full chain from feature to holdout strategy?</p>
+            <p><b>Deep detail:</b> The notebooks build holdout prediction artifacts, aggregate registries, compare feature survival with strategy survival, examine IC-to-Sharpe translation, test allocator interactions, and produce per-case next-step ledgers.</p>
+            <p><b>Review check:</b> Did the feature survive as a strategy after allocation, costs, and regime risk?</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chapters-21-24" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Chapters 21-24</p>
+          <h2>Advanced AI For Trading Research</h2>
+          <p>These chapters add sequential decisions, retrieval, graphs, and agents, while keeping auditability central.</p>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>21</span>
+            <h3>RL For Execution And Hedging</h3>
+            <p><b>Read code:</b> algorithm comparison, optimal execution PPO, market-making PPO, crypto execution RL, deep hedging, inverse RL, backtest with impact, RL environments.</p>
+            <p><b>Tutorial:</b> RL is justified when today&apos;s action changes future state: remaining inventory, queue exposure, hedge position, or market impact.</p>
+            <p><b>Deep detail:</b> The important objects are state, action, reward, transition, and simulator. PPO execution minimizes implementation shortfall; market-making skews quotes under inventory; deep hedging optimizes tail risk with costs.</p>
+            <p><b>Review check:</b> Is the simulator realistic enough that a learned policy transfers?</p>
+          </article>
+          <article class="chapter-card">
+            <span>22</span>
+            <h3>RAG For Financial Research</h3>
+            <p><b>Read code:</b> SEC filing pipeline, embedding comparison, hybrid retrieval, RAGAS evaluation, 10-K assistant, ESG RAG vs fine-tune, institutional holdings graph, RAG security.</p>
+            <p><b>Tutorial:</b> RAG turns unstructured documents into citeable research evidence.</p>
+            <p><b>Deep detail:</b> Ingestion needs metadata for point-in-time filtering; embeddings need domain comparison; hybrid retrieval combines lexical and semantic search; evaluation checks faithfulness, answer relevance, context quality, and security.</p>
+            <p><b>Review check:</b> Can every generated claim point back to a retrieved document chunk with the right timestamp?</p>
+          </article>
+          <article class="chapter-card">
+            <span>23</span>
+            <h3>Knowledge Graphs</h3>
+            <p><b>Read code:</b> S&P 100 SEC download, supply-chain KG construction, Graph RAG QA, RAG benchmark, holdings KG, GNN feature engineering, dynamic temporal KG, 8-K event extraction, graph features, network portfolio construction.</p>
+            <p><b>Tutorial:</b> Graphs make relationships explicit: supplier, customer, competitor, owner, event, similarity, contagion.</p>
+            <p><b>Deep detail:</b> The chapter separates graph construction, retrieval, graph-derived features, temporal integrity, and network portfolios. The temporal KG notebook is critical: event time, disclosure time, and extraction time must not collapse.</p>
+            <p><b>Review check:</b> Does the graph edge exist at the trading decision time, or only after later extraction?</p>
+          </article>
+          <article class="chapter-card">
+            <span>24</span>
+            <h3>Autonomous Agents</h3>
+            <p><b>Read code:</b> ReAct reasoning, tool contracts, state and memory, research agent, aggregation math, multi-agent research, adversarial debate, forecasting pipeline, evaluation and governance, framework comparison, research operator, agent modules.</p>
+            <p><b>Tutorial:</b> Agents should produce auditable research artifacts, not untracked conclusions.</p>
+            <p><b>Deep detail:</b> Tool schemas constrain action; state and replay make runs reproducible; aggregation math combines probabilities; debate stress-tests consensus; governance uses scoring rules, calibration, ablations, and tool authorization.</p>
+            <p><b>Review check:</b> Can you replay an agent run and inspect the tools, evidence, forecast, and calibration score?</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chapters-25-27" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Chapters 25-27</p>
+          <h2>Live Operation And Systematic Edge</h2>
+          <p>The final chapters move from research artifacts to systems that place orders, monitor decay, and shut down safely.</p>
+        </div>
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <span>25</span>
+            <h3>Live Trading Systems</h3>
+            <p><b>Read code:</b> unified framework demo, ETF deployment loop, IB paper trading, Alpaca paper and crypto demos, QuantConnect case study, order state machine, pipeline verification, funding deployment, safety risk demo, FX loop, basket rebalance, runtime safety.</p>
+            <p><b>Tutorial:</b> Live trading is a controlled state machine around orders, fills, positions, reconciliation, and runtime failures.</p>
+            <p><b>Deep detail:</b> The broker demos are environment-gated, but the reusable ideas are provider abstraction, order lifecycle states, paper-to-live verification, state-file reconciliation, and runtime safety checks.</p>
+            <p><b>Review check:</b> Can the system recover if broker state and local state disagree?</p>
+          </article>
+          <article class="chapter-card">
+            <span>26</span>
+            <h3>MLOps And Governance</h3>
+            <p><b>Read code:</b> drift monitoring, online drift detection, safe model rollout, circuit breakers, manual Feast feature store, Feast live, MLflow experiments.</p>
+            <p><b>Tutorial:</b> Production trading fails in two different ways: technical divergence and statistical decay.</p>
+            <p><b>Deep detail:</b> PSI/K-S/SHAP-style monitoring detects data and feature drift; ADWIN/DDM detect error-stream changes; safe rollout uses shadow mode, capital-capped A/B, staged promotion, and rollback; circuit breakers implement closed/open/half-open transitions.</p>
+            <p><b>Review check:</b> Is an alert tied to a specific response: observe, reduce, rollback, pause, or kill?</p>
+          </article>
+          <article class="chapter-card">
+            <span>27</span>
+            <h3>The Systematic Edge</h3>
+            <p><b>Read code:</b> no chapter scripts; read the README as the synthesis document.</p>
+            <p><b>Tutorial:</b> The durable lesson is not a model family. It is a research operating system that makes claims falsifiable.</p>
+            <p><b>Deep detail:</b> The prior chapters form one loop: data discipline, learning task, model comparison, evidence boundary, strategy simulation, costs, risk, deployment, monitoring, and retirement. The edge is the loop quality.</p>
+            <p><b>Review check:</b> Can you explain which artifact proves each stage happened correctly?</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
