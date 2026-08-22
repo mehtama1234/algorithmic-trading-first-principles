@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Algorithmic Trading First Principles</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="rail" aria-label="Course navigation">
+      <div class="brand">
+        <span class="mark">AT</span>
+        <span>Trading Lab</span>
+      </div>
+      <nav>
+        <a href="#start">Start</a>
+        <a href="#market">Market Object</a>
+        <a href="#signal">Signal To Order</a>
+        <a href="#execution">Execution</a>
+        <a href="#accounting">Backtest Accounting</a>
+        <a href="#risk">Risk And Sizing</a>
+        <a href="#audit">Strategy Audit</a>
+        <a href="#path">Course Path</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="start" class="hero">
+        <div>
+          <p class="eyebrow">Runnable course document</p>
+          <h1>Learn algorithmic trading by tracing data into orders, fills, PnL, and risk.</h1>
+          <p>
+            This course starts with the smallest honest trading system. A market
+            state creates a signal. A policy turns the signal into an order. A
+            fill changes cash and inventory. Risk constraints decide whether the
+            trade should happen at all.
+          </p>
+          <a class="primary-link" href="#market">Open the first object</a>
+        </div>
+        <div class="market-board" aria-label="Trading system flow">
+          <div class="ticker-strip">
+            <span>09:30</span>
+            <span>bid 100.00</span>
+            <span>ask 100.04</span>
+            <span>vol 18.2k</span>
+          </div>
+          <div class="flow-row">
+            <div>state</div>
+            <div>signal</div>
+            <div>order</div>
+            <div>fill</div>
+            <div>risk</div>
+          </div>
+          <div class="chart" aria-hidden="true">
+            <span style="height: 34%"></span>
+            <span style="height: 42%"></span>
+            <span style="height: 38%"></span>
+            <span style="height: 55%"></span>
+            <span style="height: 61%"></span>
+            <span style="height: 57%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 63%"></span>
+            <span style="height: 74%"></span>
+            <span style="height: 70%"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="market" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Object first</p>
+          <h2>Market Data Is A State, Not A Prediction</h2>
+          <p>
+            The strategy can only use observations available before the order is
+            sent. Start with the record, then decide what can be computed from it.
+          </p>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <h3>Quote Snapshot</h3>
+            <dl class="quote-table">
+              <div><dt>Bid</dt><dd id="bidValue">100.00</dd></div>
+              <div><dt>Ask</dt><dd id="askValue">100.04</dd></div>
+              <div><dt>Spread</dt><dd id="spreadValue">0.04</dd></div>
+              <div><dt>Last trade</dt><dd>100.02</dd></div>
+            </dl>
+          </article>
+          <article class="panel">
+            <h3>Allowed State</h3>
+            <p>
+              A moving average, return, or volatility estimate is allowed only if
+              it is computed from past observations. Future bars are labels, not
+              input features.
+            </p>
+            <div class="object-map">
+              <span>past bars</span>
+              <span>current quote</span>
+              <span>derived features</span>
+              <span class="blocked">future return</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="signal" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Separate concepts</p>
+          <h2>A Signal Is Evidence, Not The Trade</h2>
+          <p>
+            Move the signal strength and watch how it changes target inventory
+            before execution costs are applied.
+          </p>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <label for="signalStrength">
+              <span>Signal strength</span>
+              <output id="signalOut">0.35</output>
+            </label>
+            <input id="signalStrength" type="range" min="-1" max="1" step="0.05" value="0.35" />
+            <div class="meter" aria-hidden="true"><span id="signalMeter"></span></div>
+            <p id="signalText">Positive signal: policy wants a long position.</p>
+          </article>
+          <article class="panel">
+            <h3>Decision Translation</h3>
+            <div class="decision-stack">
+              <div><b>Signal</b><span id="signalLabel">+0.35</span></div>
+              <div><b>Target position</b><span id="targetLabel">+350 shares</span></div>
+              <div><b>Order intent</b><span id="orderLabel">Buy 350 shares</span></div>
+              <div><b>Order type</b><span>Limit or marketable limit</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="execution" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Execution model</p>
+          <h2>The Fill Is Where The Backtest Meets Reality</h2>
+          <p>
+            A backtest has to say how orders fill. The same signal can look good
+            or bad depending on spread, slippage, and partial execution.
+          </p>
+        </div>
+        <div class="grid three">
+          <article class="panel stat">
+            <span>Order</span>
+            <strong id="execOrder">Buy 350</strong>
+            <p>Instruction created by the policy.</p>
+          </article>
+          <article class="panel stat">
+            <span>Assumed fill</span>
+            <strong id="fillPrice">100.05</strong>
+            <p>Ask plus slippage for a buy order.</p>
+          </article>
+          <article class="panel stat">
+            <span>Cost</span>
+            <strong id="tradeCost">$21.00</strong>
+            <p>Spread, slippage, and commission estimate.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="accounting" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Backtest accounting</p>
+          <h2>PnL Comes From Cash Plus Inventory</h2>
+          <p>
+            The account is not a return series. It is cash, position, marks, and
+            costs updated after each fill.
+          </p>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <h3>Single Trade Ledger</h3>
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Starting cash</td><td>$100,000.00</td></tr>
+                <tr><td>Position</td><td id="ledgerPosition">350 shares</td></tr>
+                <tr><td>Cash after fill</td><td id="ledgerCash">$64,961.50</td></tr>
+                <tr><td>Mark price</td><td>$100.40</td></tr>
+                <tr><td>Net equity</td><td id="ledgerEquity">$100,118.50</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="panel">
+            <h3>Formula Last</h3>
+            <p class="formula">equity = cash + position x mark price - costs</p>
+            <p>
+              The formula is just a compact summary of the ledger. If the ledger
+              is not visible, the formula hides the important assumptions.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="risk" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Constraint before trade</p>
+          <h2>Risk Is Part Of The Trading Rule</h2>
+          <p>
+            Sizing converts conviction into exposure. A strategy should know its
+            maximum notional, maximum loss, and stand-down condition before it
+            sees the next opportunity.
+          </p>
+        </div>
+        <div class="grid three">
+          <article class="panel">
+            <h3>Position Cap</h3>
+            <p id="capText">Current target uses 35% of the 1,000 share cap.</p>
+          </article>
+          <article class="panel">
+            <h3>Loss Budget</h3>
+            <p id="lossText">A 1.5% adverse move risks about $527.10 before stop behavior.</p>
+          </article>
+          <article class="panel">
+            <h3>Stand Down</h3>
+            <p>Do not trade when spread widens, fills degrade, data is stale, or drawdown breaches the rule.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="audit" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Review queue</p>
+          <h2>Audit The Strategy Before Trusting Metrics</h2>
+        </div>
+        <div class="checklist">
+          <label><input type="checkbox" /> No lookahead features</label>
+          <label><input type="checkbox" /> Signal separated from execution</label>
+          <label><input type="checkbox" /> Costs and slippage included</label>
+          <label><input type="checkbox" /> Risk limits applied before orders</label>
+          <label><input type="checkbox" /> Drawdown and failure modes reported</label>
+        </div>
+      </section>
+
+      <section id="path" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Course path</p>
+          <h2>Files To Write Next</h2>
+        </div>
+        <div class="path-list">
+          <a href="lessons/01-market-object.md">1. Market object</a>
+          <a href="lessons/02-signal-to-order.md">2. Signal to order</a>
+          <a href="lessons/03-backtest-accounting.md">3. Backtest accounting</a>
+          <a href="lessons/04-risk-and-sizing.md">4. Risk and sizing</a>
+          <a href="WORKBOOK.md">Workbook</a>
+          <a href="REVIEW.md">Review checklist</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
