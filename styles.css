@@ -290,6 +290,24 @@ dd {
   font-weight: 800;
 }
 
+.section-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.chapter-detail .decision-stack div {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.chapter-detail .decision-stack div span:first-child {
+  font-weight: 700;
+  color: var(--muted);
+}
+
 .blocked {
   color: var(--red);
   background: #fff3f2 !important;

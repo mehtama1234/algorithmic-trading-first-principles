@@ -13,6 +13,7 @@
         <span>Deep Tutorial</span>
       </div>
       <nav>
+        <a href="index.html">Course Home</a>
         <a href="#how">How To Read</a>
         <a href="#chapters-01-05">01-05 Data</a>
         <a href="#chapters-06-10">06-10 Research</a>
@@ -30,8 +31,8 @@
           <h1>Read the ML4T repo as a sequence of falsifiable trading objects.</h1>
           <p>
             This guide is a deeper pass over the cloned repository at
-            `/home/manishmehta/ui-projects/machine-learning-for-trading`.
-            For each chapter, read the `README.md`, then the `.py` notebooks in
+            <code>machine-learning-for-trading</code>.
+            For each chapter, read the <code>README.md</code>, then the <code>.py</code> notebooks in
             the order listed here. The goal is not to memorize APIs. The goal is
             to see what object the code creates, what assumption it encodes, and
             what failure it is designed to catch.
@@ -99,7 +100,7 @@
           <article class="chapter-card">
             <span>01</span>
             <h3>The Process Is Your Edge</h3>
-            <p><b>Read code:</b> `factor_regimes.py`, then `macro_regimes.py`.</p>
+            <p><b>Read code:</b> <code>factor_regimes.py</code>, then <code>macro_regimes.py</code>.</p>
             <p><b>Tutorial:</b> Treat regime detection as a diagnostic layer, not a trading oracle. The code clusters factor returns and macro indicators to show when the environment changes.</p>
             <p><b>Deep detail:</b> Watch how unsupervised labels are compared against volatility and drawdown rather than accepted as truth. The first-principles object is a market-state label with uncertainty.</p>
             <p><b>Review check:</b> Can you explain what action changes when the regime flag changes?</p>
@@ -115,7 +116,7 @@
           <article class="chapter-card">
             <span>03</span>
             <h3>Market Microstructure</h3>
-            <p><b>Read code:</b> `itch_message_specs.py`, `limit_orderbook.py`, ITCH parser, LOB reconstruction, order lifecycle, trading activity, intraday patterns, stylized facts, Lee-Ready, information bars, jump detection.</p>
+            <p><b>Read code:</b> <code>itch_message_specs.py</code>, <code>limit_orderbook.py</code>, ITCH parser, LOB reconstruction, order lifecycle, trading activity, intraday patterns, stylized facts, Lee-Ready, information bars, jump detection.</p>
             <p><b>Tutorial:</b> Price is not born as OHLCV. It is built from order messages, cancellations, executions, queue state, and sampling choices.</p>
             <p><b>Deep detail:</b> The LOB reconstruction code is the key object. It teaches that bid, ask, spread, depth, imbalance, and aggressive trade direction are state variables. Bar sampling then decides what information clock the model uses.</p>
             <p><b>Review check:</b> Can you trace one trade from raw message to book update to feature row?</p>
@@ -131,7 +132,7 @@
           <article class="chapter-card">
             <span>05</span>
             <h3>Synthetic Financial Data</h3>
-            <p><b>Read code:</b> classical simulation, TimeGAN, Tail-GAN, Sig-CWGAN, GT-GAN, diffusion time series, LLM tabular generation, DP-GAN, `timegan_metrics.py`.</p>
+            <p><b>Read code:</b> classical simulation, TimeGAN, Tail-GAN, Sig-CWGAN, GT-GAN, diffusion time series, LLM tabular generation, DP-GAN, <code>timegan_metrics.py</code>.</p>
             <p><b>Tutorial:</b> Synthetic data is a validation tool, not free extra history. It must preserve the properties your strategy depends on.</p>
             <p><b>Deep detail:</b> Classical simulation gives a baseline; GAN and diffusion variants target temporal dependence, tails, irregularity, or privacy. The key object is the fidelity-utility-privacy scorecard, not the generated path itself.</p>
             <p><b>Review check:</b> Does the synthetic data preserve drawdowns, tails, autocorrelation, cross-correlation, and signal utility separately?</p>
@@ -149,7 +150,7 @@
           <article class="chapter-card">
             <span>06</span>
             <h3>Strategy Research Framework</h3>
-            <p><b>Read code:</b> `01_where_ideas_come_from.py`, `02_cv_foundations.py`, `03_case_study_overview.py`.</p>
+            <p><b>Read code:</b> <code>01_where_ideas_come_from.py</code>, <code>02_cv_foundations.py</code>, <code>03_case_study_overview.py</code>.</p>
             <p><b>Tutorial:</b> Start from the trading game: source of edge, universe, schedule, cost class, objective, baseline, and run log.</p>
             <p><b>Deep detail:</b> The cross-validation code is the guardrail. Purging protects label overlap; embargo protects feature leakage; nested walk-forward separates tuning from estimation.</p>
             <p><b>Review check:</b> Can you state the baseline a model must beat before looking at model results?</p>
@@ -215,7 +216,7 @@
           <article class="chapter-card">
             <span>13</span>
             <h3>Deep Learning For Time Series</h3>
-            <p><b>Read code:</b> core architectures, N-BEATS, transformer debate, PatchTST/iTransformer, TCN, TSMixer, Mamba SSM, image encodings, foundation models, uncertainty, library landscape, case-study insights, `dl_sequences.py`.</p>
+            <p><b>Read code:</b> core architectures, N-BEATS, transformer debate, PatchTST/iTransformer, TCN, TSMixer, Mamba SSM, image encodings, foundation models, uncertainty, library landscape, case-study insights, <code>dl_sequences.py</code>.</p>
             <p><b>Tutorial:</b> Sequence models trade interpretability and compute for representation capacity.</p>
             <p><b>Deep detail:</b> The chapter compares recurrence, convolution, decomposition, attention, MLP mixing, state-space models, image encodings, and foundation models. The tutorial lens is data-window construction: most DL errors start before the model sees the tensor.</p>
             <p><b>Review check:</b> Can you trace one training example from raw time series to tensor window to prediction horizon?</p>
@@ -281,7 +282,7 @@
           <article class="chapter-card">
             <span>20</span>
             <h3>Strategy Synthesis</h3>
-            <p><b>Read code:</b> holdout predictions, aggregate synthesis, feature evaluation, signal quality, signal-to-strategy, portfolio allocation, cost survival, regime risk, recommendations, `holdout.py`.</p>
+            <p><b>Read code:</b> holdout predictions, aggregate synthesis, feature evaluation, signal quality, signal-to-strategy, portfolio allocation, cost survival, regime risk, recommendations, <code>holdout.py</code>.</p>
             <p><b>Tutorial:</b> Synthesis is the final audit: which case studies survive the full chain from feature to holdout strategy?</p>
             <p><b>Deep detail:</b> The notebooks build holdout prediction artifacts, aggregate registries, compare feature survival with strategy survival, examine IC-to-Sharpe translation, test allocator interactions, and produce per-case next-step ledgers.</p>
             <p><b>Review check:</b> Did the feature survive as a strategy after allocation, costs, and regime risk?</p>
@@ -315,7 +316,7 @@
           <article class="chapter-card">
             <span>23</span>
             <h3>Knowledge Graphs</h3>
-            <p><b>Read code:</b> S&P 100 SEC download, supply-chain KG construction, Graph RAG QA, RAG benchmark, holdings KG, GNN feature engineering, dynamic temporal KG, 8-K event extraction, graph features, network portfolio construction.</p>
+            <p><b>Read code:</b> S&amp;P 100 SEC download, supply-chain KG construction, Graph RAG QA, RAG benchmark, holdings KG, GNN feature engineering, dynamic temporal KG, 8-K event extraction, graph features, network portfolio construction.</p>
             <p><b>Tutorial:</b> Graphs make relationships explicit: supplier, customer, competitor, owner, event, similarity, contagion.</p>
             <p><b>Deep detail:</b> The chapter separates graph construction, retrieval, graph-derived features, temporal integrity, and network portfolios. The temporal KG notebook is critical: event time, disclosure time, and extraction time must not collapse.</p>
             <p><b>Review check:</b> Does the graph edge exist at the trading decision time, or only after later extraction?</p>

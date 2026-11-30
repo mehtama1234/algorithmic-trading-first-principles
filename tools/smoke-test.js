@@ -1,13 +1,21 @@
+const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+const { computeTradingState } = require("../app.js");
 
 const root = path.resolve(__dirname, "..");
-const indexPath = path.join(root, "index.html");
-const html = fs.readFileSync(indexPath, "utf8");
+const htmlFiles = [
+  "index.html",
+  "ml4t-code-first-principles.html",
+  "ml4t-deep-code-tutorial.html",
+  "ml4t-source-derived-tutorial.html"
+];
 const requiredFiles = [
   "README.md",
   "WORKBOOK.md",
   "REVIEW.md",
+  "LICENSE",
+  "package.json",
   "ml4t-code-first-principles.html",
   "ml4t-deep-code-tutorial.html",
   "ml4t-source-derived-tutorial.html",
@@ -27,11 +35,40 @@ for (const file of requiredFiles) {
   }
 }
 
-const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
-const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-if (duplicates.length) {
-  errors.push(`Duplicate ids: ${[...new Set(duplicates)].join(", ")}`);
+// Validate all HTML files for duplicate IDs, broken relative links, raw Markdown backticks, and hardcoded /home/ paths
+for (const htmlFile of htmlFiles) {
+  const content = fs.readFileSync(path.join(root, htmlFile), "utf8");
+  const ids = [...content.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+  const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+  if (duplicates.length) {
+    errors.push(`${htmlFile}: duplicate ids: ${[...new Set(duplicates)].join(", ")}`);
+  }
+
+  if (content.includes("`")) {
+    errors.push(`${htmlFile}: raw Markdown backtick found in HTML`);
+  }
+
+  if (/\/home\/[a-zA-Z0-9_.-]+/.test(content)) {
+    errors.push(`${htmlFile}: hardcoded /home/ filesystem path found`);
+  }
+
+  if (htmlFile !== "index.html" && !content.includes('href="index.html"')) {
+    errors.push(`${htmlFile}: missing navigation link back to index.html`);
+  }
+
+  for (const match of content.matchAll(/\shref="([^"]+)"/g)) {
+    const href = match[1];
+    if (href.startsWith("http://") || href.startsWith("https://") || href.startsWith("#")) {
+      continue;
+    }
+    const target = href.split("#")[0];
+    if (target && !fs.existsSync(path.join(root, target))) {
+      errors.push(`${htmlFile}: broken local link -> ${href}`);
+    }
+  }
 }
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
 for (const section of ["start", "market", "signal", "execution", "accounting", "risk", "audit", "path"]) {
   if (!html.includes(`id="${section}"`)) {
@@ -42,7 +79,25 @@ for (const section of ["start", "market", "signal", "execution", "accounting", "
   }
 }
 
-for (const scriptId of ["signalStrength", "signalOut", "targetLabel", "ledgerEquity", "lossText"]) {
+const appDomIds = [
+  "signalStrength",
+  "signalOut",
+  "signalMeter",
+  "signalText",
+  "signalLabel",
+  "targetLabel",
+  "orderLabel",
+  "execOrder",
+  "fillPrice",
+  "fillPriceDesc",
+  "tradeCost",
+  "ledgerPosition",
+  "ledgerCash",
+  "ledgerEquity",
+  "capText",
+  "lossText"
+];
+for (const scriptId of appDomIds) {
   if (!html.includes(`id="${scriptId}"`)) {
     errors.push(`Missing app DOM id: ${scriptId}`);
   }
@@ -69,9 +124,35 @@ for (const chapter of Array.from({ length: 27 }, (_, index) => String(index + 1)
   }
 }
 
+// Unit-test computeTradingState accounting math (ensure spread/slippage are not double-counted)
+try {
+  const longState = computeTradingState(0.35);
+  assert.strictEqual(longState.targetShares, 350);
+  assert.strictEqual(longState.side, "Buy");
+  assert.ok(Math.abs(longState.executionPrice - 100.05) < 1e-9);
+  assert.ok(Math.abs(longState.cost - 14.0) < 1e-9);
+  assert.ok(Math.abs(longState.cashAfterFill - 64979.0) < 1e-9, `Expected 64979.00, got ${longState.cashAfterFill}`);
+  assert.ok(Math.abs(longState.equity - 100119.0) < 1e-9, `Expected 100119.00, got ${longState.equity}`);
+
+  const flatState = computeTradingState(0);
+  assert.strictEqual(flatState.targetShares, 0);
+  assert.strictEqual(flatState.cost, 0);
+  assert.strictEqual(flatState.cashAfterFill, 100000);
+  assert.strictEqual(flatState.equity, 100000);
+
+  const shortState = computeTradingState(-0.5);
+  assert.strictEqual(shortState.targetShares, -500);
+  assert.strictEqual(shortState.side, "Sell");
+  assert.ok(Math.abs(shortState.executionPrice - 99.99) < 1e-9);
+  assert.ok(Math.abs(shortState.cashAfterFill - (100000 + 500 * 99.99 - 3.5)) < 1e-9);
+  assert.ok(Math.abs(shortState.equity - (shortState.cashAfterFill - 500 * 100.4)) < 1e-9);
+} catch (err) {
+  errors.push(`Accounting unit test failed: ${err.message}`);
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
 
-console.log("Smoke test passed");
+console.log("Smoke and accounting unit tests passed");

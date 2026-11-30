@@ -42,16 +42,15 @@ cash, and risk through a concrete system.
 
 ## Run
 
-Open `index.html` in a browser:
+Open `index.html` in a browser from the repository root:
 
 ```bash
-xdg-open /home/manishmehta/ui-projects/algorithmic-trading-first-principles/index.html
+xdg-open ./index.html
 ```
 
 Or serve it locally:
 
 ```bash
-cd /home/manishmehta/ui-projects/algorithmic-trading-first-principles
 python3 -m http.server 8124
 ```
 
@@ -59,9 +58,10 @@ Then open `http://localhost:8124`.
 
 ## Validate
 
-Run the dependency-free smoke test:
+Run the dependency-free smoke and unit test suite:
 
 ```bash
-cd /home/manishmehta/ui-projects/algorithmic-trading-first-principles
+npm test
+# or directly:
 node tools/smoke-test.js
 ```

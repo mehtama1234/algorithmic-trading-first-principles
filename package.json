@@ -1,0 +1,10 @@
+{
+  "name": "algorithmic-trading-first-principles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static course workspace for learning algorithmic trading from first principles.",
+  "scripts": {
+    "test": "node tools/smoke-test.js"
+  },
+  "license": "MIT"
+}

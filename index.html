@@ -154,11 +154,11 @@
           <article class="panel stat">
             <span>Assumed fill</span>
             <strong id="fillPrice">100.05</strong>
-            <p>Ask plus slippage for a buy order.</p>
+            <p id="fillPriceDesc">Ask plus slippage for a buy order.</p>
           </article>
           <article class="panel stat">
             <span>Cost</span>
-            <strong id="tradeCost">$21.00</strong>
+            <strong id="tradeCost">$14.00</strong>
             <p>Spread, slippage, and commission estimate.</p>
           </article>
         </div>
@@ -183,18 +183,19 @@
               <tbody>
                 <tr><td>Starting cash</td><td>$100,000.00</td></tr>
                 <tr><td>Position</td><td id="ledgerPosition">350 shares</td></tr>
-                <tr><td>Cash after fill</td><td id="ledgerCash">$64,961.50</td></tr>
+                <tr><td>Cash after fill</td><td id="ledgerCash">$64,979.00</td></tr>
                 <tr><td>Mark price</td><td>$100.40</td></tr>
-                <tr><td>Net equity</td><td id="ledgerEquity">$100,118.50</td></tr>
+                <tr><td>Net equity</td><td id="ledgerEquity">$100,119.00</td></tr>
               </tbody>
             </table>
           </article>
           <article class="panel">
             <h3>Formula Last</h3>
-            <p class="formula">equity = cash + position x mark price - costs</p>
+            <p class="formula">equity = cash_after_fill + position x mark price</p>
             <p>
-              The formula is just a compact summary of the ledger. If the ledger
-              is not visible, the formula hides the important assumptions.
+              <code>cash_after_fill</code> already reflects the execution fill price
+              (including spread and slippage) plus explicit commission. The formula
+              is just a compact summary of the ledger.
             </p>
           </article>
         </div>
@@ -243,7 +244,7 @@
       <section id="path" class="band">
         <div class="section-head">
           <p class="eyebrow">Course path</p>
-          <h2>Files To Write Next</h2>
+          <h2>Course Files</h2>
         </div>
         <div class="path-list">
           <a href="lessons/01-market-object.md">1. Market object</a>
