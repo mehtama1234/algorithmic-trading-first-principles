@@ -146,6 +146,15 @@ try {
   assert.ok(Math.abs(shortState.executionPrice - 99.99) < 1e-9);
   assert.ok(Math.abs(shortState.cashAfterFill - (100000 + 500 * 99.99 - 3.5)) < 1e-9);
   assert.ok(Math.abs(shortState.equity - (shortState.cashAfterFill - 500 * 100.4)) < 1e-9);
+
+  // Unit-test multi-bar backtest replay (costs strictly reduce net equity vs zero-cost run)
+  const { simulateMultiBarBacktest, SAMPLE_BARS } = require("../app.js");
+  const momWithCost = simulateMultiBarBacktest(SAMPLE_BARS, "momentum", true);
+  const momNoCost = simulateMultiBarBacktest(SAMPLE_BARS, "momentum", false);
+  assert.strictEqual(momWithCost.history.length, SAMPLE_BARS.length);
+  assert.ok(momWithCost.tradeCount > 0, "Expected trades in momentum replay");
+  assert.ok(momWithCost.totalFriction > 0, "Expected positive friction when costs enabled");
+  assert.ok(momWithCost.finalEquity < momNoCost.finalEquity, "Costs must reduce ending equity");
 } catch (err) {
   errors.push(`Accounting unit test failed: ${err.message}`);
 }

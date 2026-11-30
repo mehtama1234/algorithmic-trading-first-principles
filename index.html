@@ -227,6 +227,38 @@
         </div>
       </section>
 
+      <section id="multibar" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Multi-bar replay lab</p>
+          <h2>Watch Cash, Inventory, And Friction Evolve Bar By Bar</h2>
+          <p>
+            A single trade hides turnover drag. Step through a 20-bar quote series and compare
+            Momentum, Mean Reversion, and Buy &amp; Hold with realistic spread, slippage, and commission.
+          </p>
+        </div>
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;">
+            <label style="margin:0;">Strategy
+              <select id="mbStrategy">
+                <option value="momentum">Trend / Momentum (3-bar)</option>
+                <option value="mean_reversion">Mean Reversion (3-bar)</option>
+                <option value="buy_hold">Buy &amp; Hold Benchmark</option>
+              </select>
+            </label>
+            <label style="margin:0;gap:6px;"><input id="mbIncludeCosts" type="checkbox" checked /> Include spread, slippage &amp; commission</label>
+            <button id="mbStepBtn" type="button">Step +1 Bar</button>
+            <button id="mbRunAllBtn" type="button">Run All 20 Bars</button>
+            <button id="mbResetBtn" type="button">Reset</button>
+          </div>
+          <div class="grid three">
+            <article class="panel stat"><span>Bar / Mark</span><strong id="mbBarOut">Bar 1 · $100.00</strong></article>
+            <article class="panel stat"><span>Net Equity / Return</span><strong id="mbEquityOut">$100,000.00 (0.0%)</strong></article>
+            <article class="panel stat"><span>Max Drawdown / Friction</span><strong id="mbRiskOut">0.0% · $0.00</strong></article>
+          </div>
+          <p id="mbLog" style="margin-top:12px;font-family:monospace;font-size:13px;"></p>
+        </div>
+      </section>
+
       <section id="audit" class="band">
         <div class="section-head">
           <p class="eyebrow">Review queue</p>

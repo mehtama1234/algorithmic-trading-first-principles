@@ -116,8 +116,115 @@ if (typeof document !== "undefined") {
   updateTradingState();
 }
 
+const SAMPLE_BARS = [
+  100.0, 100.8, 101.6, 102.5, 101.9, 100.4, 99.2, 98.5, 99.6, 101.0,
+  102.4, 103.8, 104.2, 103.0, 101.5, 100.8, 102.1, 103.6, 105.0, 106.2
+];
+
+function simulateMultiBarBacktest(bars = SAMPLE_BARS, strategy = "momentum", includeCosts = true) {
+  let cash = STARTING_CASH;
+  let shares = 0;
+  let peak = STARTING_CASH;
+  let maxDrawdown = 0;
+  let totalFriction = 0;
+  let tradeCount = 0;
+  const halfSpread = includeCosts ? 0.02 : 0;
+  const slip = includeCosts ? SLIPPAGE : 0;
+  const comm = includeCosts ? COMMISSION : 0;
+  const history = [];
+
+  for (let i = 0; i < bars.length; i += 1) {
+    const mark = bars[i];
+    let targetShares = shares;
+    if (strategy === "buy_hold") {
+      targetShares = 350;
+    } else if (i >= 3) {
+      const trend = mark - bars[i - 3];
+      if (strategy === "momentum") {
+        targetShares = trend > 0.5 ? 350 : trend < -0.5 ? -350 : 0;
+      } else if (strategy === "mean_reversion") {
+        targetShares = trend < -0.5 ? 350 : trend > 0.5 ? -350 : 0;
+      }
+    }
+
+    const delta = targetShares - shares;
+    if (delta !== 0) {
+      const qty = Math.abs(delta);
+      const direction = delta > 0 ? 1 : -1;
+      const fillPrice = mark + direction * (halfSpread + slip);
+      const implicit = qty * (halfSpread + slip);
+      // Verified non-double-counting rule: fillPrice embeds half-spread + slippage
+      cash -= delta * fillPrice + comm;
+      shares += delta;
+      totalFriction += implicit + comm;
+      tradeCount += 1;
+    }
+
+    const equity = cash + shares * mark;
+    if (equity > peak) peak = equity;
+    const dd = (equity - peak) / peak;
+    if (dd < maxDrawdown) maxDrawdown = dd;
+    history.push({ bar: i + 1, mark, shares, cash, equity, drawdown: dd, totalFriction, tradeCount });
+  }
+  return {
+    strategy,
+    includeCosts,
+    finalEquity: history[history.length - 1].equity,
+    totalReturn: (history[history.length - 1].equity - STARTING_CASH) / STARTING_CASH,
+    maxDrawdown,
+    totalFriction,
+    tradeCount,
+    history
+  };
+}
+
+if (typeof document !== "undefined") {
+  const mbStrategy = document.getElementById("mbStrategy");
+  const mbIncludeCosts = document.getElementById("mbIncludeCosts");
+  const mbStepBtn = document.getElementById("mbStepBtn");
+  const mbRunAllBtn = document.getElementById("mbRunAllBtn");
+  const mbResetBtn = document.getElementById("mbResetBtn");
+  const mbBarOut = document.getElementById("mbBarOut");
+  const mbEquityOut = document.getElementById("mbEquityOut");
+  const mbRiskOut = document.getElementById("mbRiskOut");
+  const mbLog = document.getElementById("mbLog");
+
+  if (mbStrategy && mbBarOut) {
+    let mbCursor = 0;
+    let mbResult = simulateMultiBarBacktest(SAMPLE_BARS, mbStrategy.value, mbIncludeCosts.checked);
+
+    function renderMultiBar() {
+      const row = mbResult.history[mbCursor];
+      const retPct = ((row.equity - STARTING_CASH) / STARTING_CASH) * 100;
+      mbBarOut.textContent = `Bar ${row.bar}/${SAMPLE_BARS.length} · ${money(row.mark)}`;
+      mbEquityOut.textContent = `${money(row.equity)} (${retPct >= 0 ? "+" : ""}${retPct.toFixed(2)}%)`;
+      mbRiskOut.textContent = `${(mbResult.maxDrawdown * 100).toFixed(2)}% · ${money(row.totalFriction)}`;
+      mbLog.textContent = `Position: ${row.shares} sh | Cash: ${money(row.cash)} | Trades: ${row.tradeCount}`;
+    }
+
+    function resetMultiBar() {
+      mbResult = simulateMultiBarBacktest(SAMPLE_BARS, mbStrategy.value, mbIncludeCosts.checked);
+      mbCursor = 0;
+      renderMultiBar();
+    }
+
+    mbStrategy.addEventListener("change", resetMultiBar);
+    mbIncludeCosts.addEventListener("change", resetMultiBar);
+    mbStepBtn.addEventListener("click", () => {
+      mbCursor = Math.min(mbCursor + 1, SAMPLE_BARS.length - 1);
+      renderMultiBar();
+    });
+    mbRunAllBtn.addEventListener("click", () => {
+      mbCursor = SAMPLE_BARS.length - 1;
+      renderMultiBar();
+    });
+    mbResetBtn.addEventListener("click", resetMultiBar);
+    resetMultiBar();
+  }
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { computeTradingState };
+  module.exports = { computeTradingState, simulateMultiBarBacktest, SAMPLE_BARS };
 }
 
 
