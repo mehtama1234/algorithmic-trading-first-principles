@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labs · Signal Desk Quant Studio</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="kit/course.js" defer></script>
+  <script src="kit/charts.js" defer></script>
+</head>
+<body>
+  <div class="sd-constellation" role="banner" aria-label="Quant Constellation">
+    <div class="sd-constellation-inner">
+      <div class="sd-constellation-nodes">
+        <span>Signal Desk Constellation</span>
+        <span class="sd-node-pill is-here">Algorithmic Trading First Principles</span>
+        <span class="sd-node-pill">Damodaran Valuation Canon</span>
+        <span class="sd-node-pill">Sovereign Investing OS</span>
+      </div>
+      <div class="sd-constellation-meta">Zero-CDN · Pure Stdlib · Deterministic Labs</div>
+    </div>
+  </div>
+
+  <header class="sd-nav">
+    <div class="sd-nav-inner">
+      <a class="sd-brand" href="index.html">Signal Desk <span>Quant Studio</span></a>
+      <nav aria-label="Primary">
+        <ul class="sd-nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="labs.html" aria-current="page">Labs</a></li>
+          <li><a href="regimes.html">Regimes</a></li>
+          <li><a href="deep-reads.html">Deep Reads</a></li>
+          <li><a href="explorer.html">Explorer</a></li>
+        </ul>
+      </nav>
+      <div class="sd-nav-actions">
+        <button type="button" class="ck-theme" aria-label="Cycle color theme">Theme: auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sd-subhero">
+      <div class="sd-wrap">
+        <p class="sd-eyebrow">Layer 2 · Interactive Lab Studio</p>
+        <h1>Measured Out-of-Sample Lab Results</h1>
+        <p>
+          All 6 production quant labs executed deterministically via
+          <code>experiments/run_all.py</code> (seed=2026). Every chart below is rendered locally
+          by vendored <code>kit/charts.js</code> directly from <code>experiments/results/summary.json</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <div class="sd-wrap">
+        <article class="sd-lab-card" id="lab-autonomous_alpha_ensemble_lab">
+          <div class="sd-lab-head">
+            <div>
+              <p class="sd-section-kicker">labs/autonomous_alpha_ensemble_lab.py · ensemble_allocation_manifest.v1</p>
+              <h2>Self-Pruning Autonomous Alpha Ensemble Lab</h2>
+            </div>
+            <span class="sd-badge is-pass">ALL GATES PASS</span>
+          </div>
+          <div class="sd-chart-grid">
+        <div class="sd-chart-box" id="chart-ensemble-vs-sleeves-sharpe">
+          <p class="sd-chart-title">Autonomous Ensemble vs. Single-Sleeve OOS Net Sharpe</p>
+          <p class="sd-chart-desc">Regime-conditioned risk-parity ensemble outperforms every individual active sleeve net of turnover costs.</p>
+          <figure data-chart><script type="application/json">{"axisLabel": "Annualized OOS Net Sharpe Ratio", "desc": "Regime-conditioned risk-parity ensemble outperforms every individual active sleeve net of turnover costs.", "id": "ensemble-vs-sleeves-sharpe", "items": [{"display": "3.275", "em": true, "label": "Autonomous Ensemble (4 active)", "value": 3.275}, {"display": "1.925", "label": "Stat-Arb Cointegration", "value": 1.925}, {"display": "1.704", "label": "Walk-Forward Momentum", "value": 1.704}, {"display": "1.444", "label": "Meta-Labeled Quality", "value": 1.444}, {"display": "1.263", "label": "Multi-Regime Trend/Value", "value": 1.263}], "source": "labs/autonomous_alpha_ensemble_lab.py (seed=2026, 640 periods)", "title": "Autonomous Ensemble vs. Single-Sleeve OOS Net Sharpe", "type": "bars"}</script></figure>
+          <noscript>
+            <table class="sd-table sd-noscript-table">
+              <thead><tr><th>Series</th><th>Measured Value</th></tr></thead>
+              <tbody>
+              <tr><td>Autonomous Ensemble (4 active)</td><td>3.275</td></tr>
+              <tr><td>Stat-Arb Cointegration</td><td>1.925</td></tr>
+              <tr><td>Walk-Forward Momentum</td><td>1.704</td></tr>
+              <tr><td>Meta-Labeled Quality</td><td>1.444</td></tr>
+              <tr><td>Multi-Regime Trend/Value</td><td>1.263</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+        </div>
+        <div class="sd-chart-box" id="chart-cusum-decoy-retirement">
+          <p class="sd-chart-title">CUSUM Peak Decay Statistic by Sleeve (Threshold h = 13.0)</p>
+          <p class="sd-chart-desc">Decaying overfit decoy breaches h=13.0 at bar 354 and is retired to 0.0% weight; zero false retirements.</p>
+          <figure data-chart><script type="application/json">{"axisLabel": "Peak One-Sided CUSUM Statistic", "desc": "Decaying overfit decoy breaches h=13.0 at bar 354 and is retired to 0.0% weight; zero false retirements.", "id": "cusum-decoy-retirement", "items": [{"display": "166.59 (retired)", "em": true, "label": "Decaying Decoy (RETIRED @354)", "value": 166.59}, {"display": "13.00 (gate)", "label": "CUSUM Retirement Gate (h)", "value": 13.0}, {"display": "6.13 (active)", "label": "Walk Forward Momentum", "value": 6.13}, {"display": "5.89 (active)", "label": "Multi Regime Trend Value", "value": 5.89}, {"display": "6.80 (active)", "label": "Stat Arb Cointegration", "value": 6.8}, {"display": "5.42 (active)", "label": "Meta Labeled Quality", "value": 5.42}], "source": "labs/autonomous_alpha_ensemble_lab.py (online Page-Hinkley/CUSUM)", "title": "CUSUM Peak Decay Statistic by Sleeve (Threshold h = 13.0)", "type": "bars"}</script></figure>
+          <noscript>
+            <table class="sd-table sd-noscript-table">
+              <thead><tr><th>Series</th><th>Measured Value</th></tr></thead>
+              <tbody>
+              <tr><td>Decaying Decoy (RETIRED @354)</td><td>166.59 (retired)</td></tr>
+              <tr><td>CUSUM Retirement Gate (h)</td><td>13.00 (gate)</td></tr>
+              <tr><td>Walk Forward Momentum</td><td>6.13 (active)</td></tr>
+              <tr><td>Multi Regime Trend Value</td><td>5.89 (active)</td></tr>
+              <tr><td>Stat Arb Cointegration</td><td>6.80 (active)</td></tr>
+              <tr><td>Meta Labeled Quality</td><td>5.42 (active)</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+        </div>
+          </div>
+          <div class="sd-table-wrap">
+            <table class="sd-table">
+              <thead><tr><th>Sleeve</th><th>Status</th><th>Target Weight</th><th>Peak CUSUM / Gate</th><th>OOS Net Sharpe</th></tr></thead>
+              <tbody><tr><td>walk_forward_momentum</td><td>ACTIVE</td><td>19.6%</td><td>6.13 / 13.0</td><td>1.704</td></tr>
+<tr><td>multi_regime_trend_value</td><td>ACTIVE</td><td>12.4%</td><td>5.89 / 13.0</td><td>1.263</td></tr>
+<tr><td>stat_arb_cointegration</td><td>ACTIVE</td><td>26.0%</td><td>6.80 / 13.0</td><td>1.925</td></tr>
+<tr><td>meta_labeled_quality</td><td>ACTIVE</td><td>42.0%</td><td>5.42 / 13.0</td><td>1.444</td></tr>
+<tr><td>decaying_overfit_decoy</td><td>RETIRED_ALPHA_DECAY</td><td>0.0%</td><td>166.59 / 13.0</td><td>-7.965</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="sd-lab-card" id="lab-portfolio_optimization_impact_lab">
+          <div class="sd-lab-head">
+            <div>
+              <p class="sd-section-kicker">labs/portfolio_optimization_impact_lab.py · algo_trading.portfolio_optimization_impact.v1</p>
+              <h2>Portfolio Optimization &amp; Market-Impact Lab</h2>
+            </div>
+            <span class="sd-badge is-pass">ALL GATES PASS</span>
+          </div>
+          <div class="sd-chart-grid">
+        <div class="sd-chart-box" id="chart-hrp-vs-markowitz-variance">
+          <p class="sd-chart-title">HRP vs. Markowitz Out-of-Sample Portfolio Variance (25 MC Trials)</p>
+          <p class="sd-chart-desc">HRP cuts OOS variance by 18.04% vs. unconstrained Markowitz and 9.00% vs. long-only MVO.</p>
+          <figure data-chart><script type="application/json">{"axisLabel": "Mean OOS Annualized Variance (\u00d71000, lower is better)", "desc": "HRP cuts OOS variance by 18.04% vs. unconstrained Markowitz and 9.00% vs. long-only MVO.", "id": "hrp-vs-markowitz-variance", "items": [{"display": "8.44 (-18.0%)", "em": true, "label": "HRP (Hierarchical Risk Parity)", "value": 8.44}, {"display": "9.28", "label": "Markowitz Long-Only MVO", "value": 9.28}, {"display": "10.30", "label": "Markowitz Unconstrained MVO", "value": 10.3}], "source": "labs/portfolio_optimization_impact_lab.py (seed=2026, 25 OOS trials)", "title": "HRP vs. Markowitz Out-of-Sample Portfolio Variance (25 MC Trials)", "type": "bars"}</script></figure>
+          <noscript>
+            <table class="sd-table sd-noscript-table">
+              <thead><tr><th>Series</th><th>Measured Value</th></tr></thead>
+              <tbody>
+              <tr><td>HRP (Hierarchical Risk Parity)</td><td>8.44 (-18.0%)</td></tr>
+              <tr><td>Markowitz Long-Only MVO</td><td>9.28</td></tr>
+              <tr><td>Markowitz Unconstrained MVO</td><td>10.30</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+        </div>
+        <div class="sd-chart-box" id="chart-almgren-chriss-utility">
+          <p class="sd-chart-title">Almgren-Chriss Execution Schedule Risk-Cost Utility (USD)</p>
+          <p class="sd-chart-desc">Implementation Shortfall (IS) front-loads execution to cut timing-risk variance and beat both TWAP and VWAP utility.</p>
+          <figure data-chart><script type="application/json">{"axisLabel": "Risk-Adjusted Cost Utility in USD (lower is better)", "desc": "Implementation Shortfall (IS) front-loads execution to cut timing-risk variance and beat both TWAP and VWAP utility.", "id": "almgren-chriss-utility", "items": [{"display": "$4,559", "em": true, "label": "Implementation Shortfall (IS)", "value": 4559.4}, {"display": "$5,513", "label": "VWAP Schedule", "value": 5513.4}, {"display": "$5,575", "label": "TWAP Schedule", "value": 5575.0}], "source": "labs/portfolio_optimization_impact_lab.py ($5M parent order, 10 slices)", "title": "Almgren-Chriss Execution Schedule Risk-Cost Utility (USD)", "type": "bars"}</script></figure>
+          <noscript>
+            <table class="sd-table sd-noscript-table">
+              <thead><tr><th>Series</th><th>Measured Value</th></tr></thead>
+              <tbody>
+              <tr><td>Implementation Shortfall (IS)</td><td>$4,559</td></tr>
+              <tr><td>VWAP Schedule</td><td>$5,513</td></tr>
+              <tr><td>TWAP Schedule</td><td>$5,575</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+        </div>
+          </div>
+          <div class="sd-table-wrap">
+            <table class="sd-table">
+              <thead><tr><th>Strategy</th><th>Gross Alpha</th><th>Max Deployable AUM</th><th>Binding Constraint</th><th>Net Alpha @ Ceiling</th></tr></thead>
+              <tbody><tr><td>cross_sectional_momentum</td><td>480 bps</td><td>$151.7M</td><td>adv_participation_cap</td><td>447.4 bps</td></tr>
+<tr><td>quality_value_defensive</td><td>320 bps</td><td>$722.2M</td><td>adv_participation_cap</td><td>310.7 bps</td></tr>
+<tr><td>short_term_mean_reversion</td><td>650 bps</td><td>$75.6M</td><td>adv_participation_cap</td><td>519.4 bps</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="sd-lab-card" id="lab-stat_arb_cointegration_lab">
+          <div class="sd-lab-head">
+            <div>
+              <p class="sd-section-kicker">labs/stat_arb_cointegration_lab.py · algo_trading.stat_arb_cointegration.v1</p>
+              <h2>Stat-Arb &amp; Cointegration Microstructure Lab</h2>
+            </div>
+            <span class="sd-badge is-pass">ALL GATES PASS</span>
+          </div>
+          <div class="sd-chart-grid">
+        <div class="sd-chart-box" id="chart-cointegration-decoy-rejection">
+          <p class="sd-chart-title">Engle-Granger OOS Spread |ADF t-stat| — Cointegrated Pairs vs. Decoys</p>
+          <p class="sd-chart-desc">All 3 genuine pairs clear the 5% critical value (|t| &gt; 3.36); all 3 spurious/random-walk decoys are rejected.</p>
+          <figure data-chart><script type="application/json">{"axisLabel": "Absolute OOS ADF t-statistic (higher = stronger stationarity)", "desc": "All 3 genuine pairs clear the 5% critical value (|t| > 3.36); all 3 spurious/random-walk decoys are rejected.", "id": "cointegration-decoy-rejection", "items": [{"display": "-4.76 (pass)", "em": true, "label": "Coint Static Pair", "value": 4.76}, {"display": "-5.45 (pass)", "em": true, "label": "Coint Drifting Hedge Pair", "value": 5.45}, {"display": "-5.65 (pass)", "em": true, "label": "Coint Fast Ou Pair", "value": 5.65}, {"display": "-3.36 (gate)", "label": "5% Critical Gate (|t|)", "value": 3.36}, {"display": "-2.28 (reject)", "label": "Decoy Independent Random Walks", "value": 2.28}, {"display": "-0.74 (reject)", "label": "Decoy Structural Break Pair", "value": 0.74}, {"display": "-3.59 (reject)", "label": "Decoy Diverging Unit Root Pair", "value": 3.59}], "source": "labs/stat_arb_cointegration_lab.py (seed=2026, 600 bars)", "title": "Engle-Granger OOS Spread |ADF t-stat| \u2014 Cointegrated Pairs vs. Decoys", "type": "bars"}</script></figure>
+          <noscript>
+            <table class="sd-table sd-noscript-table">
+              <thead><tr><th>Series</th><th>Measured Value</th></tr></thead>
+              <tbody>
+              <tr><td>Coint Static Pair</td><td>-4.76 (pass)</td></tr>
+              <tr><td>Coint Drifting Hedge Pair</td><td>-5.45 (pass)</td></tr>
+              <tr><td>Coint Fast Ou Pair</td><td>-5.65 (pass)</td></tr>
+              <tr><td>5% Critical Gate (|t|)</td><td>-3.36 (gate)</td></tr>
+              <tr><td>Decoy Independent Random Walks</td><td>-2.28 (reject)</td></tr>
+              <tr><td>Decoy Structural Break Pair</td><td>-0.74 (reject)</td></tr>
+              <tr><td>Decoy Diverging Unit Root Pair</td><td>-3.59 (reject)</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+        </div>
+          </div>
+          <p><strong>Kalman vs. Static OLS Drifting Beta RMSE:</strong>
+            Kalman <code>0.0217</code> vs. Static OLS <code>0.7779</code>
+            (<strong>35.83x</strong> tracking improvement).</p>
+          <div class="sd-table-wrap">
+            <table class="sd-table">
+              <thead><tr><th>Pair</th><th>Class</th><th>IS ADF</th><th>OOS ADF</th><th>OOS Net Sharpe</th><th>Decision</th></tr></thead>
+              <tbody><tr><td>coint_static_pair</td><td>Cointegrated</td><td>-3.80</td><td>-4.76</td><td>1.945</td><td>Promoted</td></tr>
+<tr><td>coint_drifting_hedge_pair</td><td>Cointegrated</td><td>-4.01</td><td>-5.45</td><td>1.907</td><td>Promoted</td></tr>
+<tr><td>coint_fast_ou_pair</td><td>Cointegrated</td><td>-5.47</td><td>-5.65</td><td>1.464</td><td>Promoted</td></tr><tr><td>decoy_independent_random_walks</td><td>Decoy Control</td><td>-2.60</td><td>-2.28</td><td>0.218</td><td>Rejected</td></tr>
+<tr><td>decoy_structural_break_pair</td><td>Decoy Control</td><td>-4.01</td><td>-0.74</td><td>0.000</td><td>Rejected</td></tr>
+<tr><td>decoy_diverging_unit_root_pair</td><td>Decoy Control</td><td>-1.96</td><td>-3.59</td><td>-1.602</td><td>Rejected</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="sd-lab-card" id="lab-meta_labeling_bet_sizing_lab">
+          <div class="sd-lab-head">
+            <div>
+              <p class="sd-section-kicker">labs/meta_labeling_bet_sizing_lab.py · algo_trading.meta_labeling_bet_sizing.v1</p>
+              <h2>Meta-Labeling &amp; Bet-Sizing Lab</h2>
+            </div>
+            <span class="sd-badge is-pass">ALL GATES PASS</span>
+          </div>
+          <div class="sd-chart-grid">
+        <div class="sd-chart-box" id="chart-meta-labeling-f1-lift">
+          <p class="sd-chart-title">Meta-Labeling OOS Classification &amp; Precision Lift</p>
+          <p class="sd-chart-desc">L2 meta-model raises OOS F1 from 0.650 to 0.786 (+0.136) and precision from 0.481 to 0.733.</p>
+          <figure data-chart><script type="application/json">{"axisLabel": "OOS Classification Score (0 to 1)", "desc": "L2 meta-model raises OOS F1 from 0.650 to 0.786 (+0.136) and precision from 0.481 to 0.733.", "id": "meta-labeling-f1-lift", "items": [{"display": "0.786 (+0.136)", "em": true, "label": "Meta-Labeled F1 (Calibrated)", "value": 0.786}, {"display": "0.650", "label": "Raw Primary Signal F1", "value": 0.65}, {"display": "0.733", "em": true, "label": "Meta-Labeled Precision", "value": 0.733}, {"display": "0.481", "label": "Raw Primary Precision", "value": 0.481}], "max": 1.0, "source": "labs/meta_labeling_bet_sizing_lab.py (Triple-Barrier + Purged MDA)", "title": "Meta-Labeling OOS Classification & Precision Lift", "type": "bars"}</script></figure>
+          <noscript>
+            <table class="sd-table sd-noscript-table">
+              <thead><tr><th>Series</th><th>Measured Value</th></tr></thead>
+              <tbody>
+              <tr><td>Meta-Labeled F1 (Calibrated)</td><td>0.786 (+0.136)</td></tr>
+              <tr><td>Raw Primary Signal F1</td><td>0.650</td></tr>
+              <tr><td>Meta-Labeled Precision</td><td>0.733</td></tr>
+              <tr><td>Raw Primary Precision</td><td>0.481</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+        </div>
+          </div>
+          <div class="sd-table-wrap">
+            <table class="sd-table">
+              <thead><tr><th>Policy</th><th>Trades</th><th>Precision</th><th>Recall</th><th>OOS F1</th><th>OOS Net Sharpe</th></tr></thead>
+              <tbody>
+                <tr><td>Raw Primary Signal</td><td>135</td><td>0.481</td><td>1.000</td><td>0.650</td><td>-1.206</td></tr>
+                <tr><td>Meta-Labeled (Fixed Size)</td><td>75</td><td>0.733</td><td>0.846</td><td>0.786</td><td>5.443</td></tr>
+                <tr><td>Meta-Labeled (Calibrated CDF)</td><td>75</td><td>0.733</td><td>0.846</td><td>0.786</td><td>6.533</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Purged MDA Feature Pruning:</strong> Retained <code>macro_trend_alignment, order_flow_alignment, carry_momentum_alignment</code> · Pruned <code>noise_gaussian_1, noise_uniform_2, noise_ar1_3</code>.</p>
+        </article>
+        <article class="sd-lab-card" id="lab-purged_walkforward_alpha_suite">
+          <div class="sd-lab-head">
+            <div>
+              <p class="sd-section-kicker">labs/purged_walkforward_alpha_suite.py · algo_trading.purged_walkforward_alpha_suite.v1</p>
+              <h2>Purged Walk-Forward Alpha Suite</h2>
+            </div>
+            <span class="sd-badge is-pass">ALL GATES PASS</span>
+          </div>
+          <div class="sd-chart-grid">
+        <div class="sd-chart-box" id="chart-purged-wf-sharpe">
+          <p class="sd-chart-title">Purged Walk-Forward OOS Net Sharpe (5 Folds, Purge=2, Embargo=2)</p>
+          <p class="sd-chart-desc">Canonical alpha sleeves retain positive net Sharpe after spread/slippage/commission; overfit noise control collapses to -0.600.</p>
+          <figure data-chart><script type="application/json">{"axisLabel": "OOS Net Sharpe Ratio (floor at 0 for bar width)", "desc": "Canonical alpha sleeves retain positive net Sharpe after spread/slippage/commission; overfit noise control collapses to -0.600.", "id": "purged-wf-sharpe", "items": [{"display": "2.078 (PBO 0.0)", "em": true, "label": "Quality Fcf Momentum", "value": 2.078}, {"display": "2.070 (PBO 0.2)", "em": true, "label": "Pead Earnings Drift", "value": 2.07}, {"display": "3.282 (PBO 0.0)", "em": true, "label": "Low Vol Defensive", "value": 3.282}, {"display": "-0.600 (PBO 0.8)", "em": false, "label": "Overfit Noise Control", "value": 0.0}], "source": "labs/purged_walkforward_alpha_suite.py (seed=2026, 120 periods)", "title": "Purged Walk-Forward OOS Net Sharpe (5 Folds, Purge=2, Embargo=2)", "type": "bars"}</script></figure>
+          <noscript>
+            <table class="sd-table sd-noscript-table">
+              <thead><tr><th>Series</th><th>Measured Value</th></tr></thead>
+              <tbody>
+              <tr><td>Quality Fcf Momentum</td><td>2.078 (PBO 0.0)</td></tr>
+              <tr><td>Pead Earnings Drift</td><td>2.070 (PBO 0.2)</td></tr>
+              <tr><td>Low Vol Defensive</td><td>3.282 (PBO 0.0)</td></tr>
+              <tr><td>Overfit Noise Control</td><td>-0.600 (PBO 0.8)</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+        </div>
+          </div>
+          <div class="sd-table-wrap">
+            <table class="sd-table">
+              <thead><tr><th>Hypothesis</th><th>Role</th><th>OOS Net Sharpe</th><th>Net CAGR</th><th>Max DD</th><th>PBO</th></tr></thead>
+              <tbody><tr><td>quality_fcf_momentum</td><td>canonical_alpha</td><td>2.078</td><td>11.38%</td><td>3.52%</td><td>0.00</td></tr>
+<tr><td>pead_earnings_drift</td><td>canonical_alpha</td><td>2.070</td><td>17.80%</td><td>6.42%</td><td>0.20</td></tr>
+<tr><td>low_vol_defensive</td><td>canonical_alpha</td><td>3.282</td><td>12.87%</td><td>2.46%</td><td>0.00</td></tr>
+<tr><td>overfit_noise_control</td><td>overfit_control</td><td>-0.600</td><td>-6.41%</td><td>56.66%</td><td>0.80</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="sd-lab-card" id="lab-multi_regime_strategy_factory">
+          <div class="sd-lab-head">
+            <div>
+              <p class="sd-section-kicker">labs/multi_regime_strategy_factory.py · algo_trading.multi_regime_alpha_signals.v2</p>
+              <h2>Multi-Regime Strategy Factory</h2>
+            </div>
+            <span class="sd-badge is-pass">ALL GATES PASS</span>
+          </div>
+          <div class="sd-chart-grid">
+        <div class="sd-chart-box" id="chart-regime-cost-multipliers">
+          <p class="sd-chart-title">4-Regime Microstructure Execution &amp; Borrow Cost Multipliers</p>
+          <p class="sd-chart-desc">Execution friction scales 2.25× and short borrow doubles in Credit Crunch compared to Low-Vol Bull.</p>
+          <figure data-chart><script type="application/json">{"axisLabel": "Execution Cost Multiplier vs. Calm Baseline (\u00d7)", "desc": "Execution friction scales 2.25\u00d7 and short borrow doubles in Credit Crunch compared to Low-Vol Bull.", "id": "regime-cost-multipliers", "items": [{"display": "2.25\u00d7 exec / 2.00\u00d7 borrow", "em": true, "label": "Credit Crunch / Liquidity Stress", "value": 2.25}, {"display": "1.50\u00d7 exec / 1.35\u00d7 borrow", "label": "Inflation & Rate-Hike Shock", "value": 1.5}, {"display": "1.25\u00d7 exec / 1.15\u00d7 borrow", "label": "Chop / Whipsaw Mean-Reversion", "value": 1.25}, {"display": "1.00\u00d7 exec / 1.00\u00d7 borrow", "label": "Low-Volatility Bull / Expansion", "value": 1.0}], "source": "labs/multi_regime_strategy_factory.py (4 macroeconomic regimes)", "title": "4-Regime Microstructure Execution & Borrow Cost Multipliers", "type": "bars"}</script></figure>
+          <noscript>
+            <table class="sd-table sd-noscript-table">
+              <thead><tr><th>Series</th><th>Measured Value</th></tr></thead>
+              <tbody>
+              <tr><td>Credit Crunch / Liquidity Stress</td><td>2.25× exec / 2.00× borrow</td></tr>
+              <tr><td>Inflation &amp; Rate-Hike Shock</td><td>1.50× exec / 1.35× borrow</td></tr>
+              <tr><td>Chop / Whipsaw Mean-Reversion</td><td>1.25× exec / 1.15× borrow</td></tr>
+              <tr><td>Low-Volatility Bull / Expansion</td><td>1.00× exec / 1.00× borrow</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+        </div>
+          </div>
+          <p><strong>DSR / PBO Gate Summary:</strong> 4/4 canonical sleeves promoted · 3/3 noise controls rejected (100%).</p>
+          <div class="sd-table-wrap">
+            <table class="sd-table">
+              <thead><tr><th>Regime</th><th>Investing OS Alias</th><th>Exec Cost Mult</th><th>Borrow Mult</th><th>Monthly Vol</th></tr></thead>
+              <tbody><tr><td>Chop / Whipsaw Mean-Reversion</td><td>transition_recovery</td><td>1.25x</td><td>1.15x</td><td>4.6%</td></tr>
+<tr><td>Credit Crunch / Liquidity Stress</td><td>credit_stress</td><td>2.25x</td><td>2.00x</td><td>8.4%</td></tr>
+<tr><td>Inflation &amp; Rate-Hike Shock</td><td>late_cycle_tightening</td><td>1.50x</td><td>1.35x</td><td>5.5%</td></tr>
+<tr><td>Low-Volatility Bull / Expansion</td><td>expansion</td><td>1.00x</td><td>1.00x</td><td>3.1%</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap sd-footer-inner">
+      <div>Algorithmic Trading First Principles · Signal Desk Quant Studio (v56.0)</div>
+      <div class="sd-mono">summary.json sha256: d6ceddb1dbaa44c9 · <a href="manifest.json">manifest.json</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>

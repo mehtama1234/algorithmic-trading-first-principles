@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorer · Signal Desk Quant Studio</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="kit/course.js" defer></script>
+  <script src="kit/charts.js" defer></script>
+</head>
+<body>
+  <div class="sd-constellation" role="banner" aria-label="Quant Constellation">
+    <div class="sd-constellation-inner">
+      <div class="sd-constellation-nodes">
+        <span>Signal Desk Constellation</span>
+        <span class="sd-node-pill is-here">Algorithmic Trading First Principles</span>
+        <span class="sd-node-pill">Damodaran Valuation Canon</span>
+        <span class="sd-node-pill">Sovereign Investing OS</span>
+      </div>
+      <div class="sd-constellation-meta">Zero-CDN · Pure Stdlib · Deterministic Labs</div>
+    </div>
+  </div>
+
+  <header class="sd-nav">
+    <div class="sd-nav-inner">
+      <a class="sd-brand" href="index.html">Signal Desk <span>Quant Studio</span></a>
+      <nav aria-label="Primary">
+        <ul class="sd-nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="regimes.html">Regimes</a></li>
+          <li><a href="deep-reads.html">Deep Reads</a></li>
+          <li><a href="explorer.html" aria-current="page">Explorer</a></li>
+        </ul>
+      </nav>
+      <div class="sd-nav-actions">
+        <button type="button" class="ck-theme" aria-label="Cycle color theme">Theme: auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sd-subhero">
+      <div class="sd-wrap">
+        <p class="sd-eyebrow">Fast Index · Zero-Backend Search</p>
+        <h1>Quant Studio Explorer</h1>
+        <p>
+          Filter across all 6 deterministic Python labs, 4 first-principles
+          lessons, and 4 ML4T tutorials and simulators. Works without JavaScript—all
+          14 items are rendered statically below.
+        </p>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <div class="sd-wrap">
+        <div class="sd-explorer-bar" role="search" aria-label="Filter studio catalog">
+          <label for="explorer-query" class="sd-stat-label" style="margin:0;">Search</label>
+          <input id="explorer-query" class="sd-search" type="search" placeholder="Filter by keyword (e.g. CUSUM, HRP, Kalman, F1, ledger, ML4T)..." autocomplete="off">
+          <div class="sd-filter-group" role="group" aria-label="Category filter">
+            <button type="button" class="sd-filter-btn" data-filter="all" aria-pressed="true">All (14)</button>
+            <button type="button" class="sd-filter-btn" data-filter="lab" aria-pressed="false">Labs (6)</button>
+            <button type="button" class="sd-filter-btn" data-filter="lesson" aria-pressed="false">Lessons (4)</button>
+            <button type="button" class="sd-filter-btn" data-filter="ml4t" aria-pressed="false">ML4T &amp; Sim (4)</button>
+          </div>
+        </div>
+        <p class="sd-explorer-count" id="explorer-count" aria-live="polite">Showing 14 of 14 modules</p>
+        <div class="sd-card-grid" id="explorer-grid">
+          <article class="sd-item-card" data-category="lab" data-search="lab autonomous_alpha_ensemble_lab self-pruning autonomous alpha ensemble lab labs/autonomous_alpha_ensemble_lab.py ensemble_allocation_manifest.v1">
+            <div>
+              <span class="sd-badge is-pass">Quant Lab</span>
+              <h3>Self-Pruning Autonomous Alpha Ensemble Lab</h3>
+              <p>Deterministic lab (labs/autonomous_alpha_ensemble_lab.py) · schema ensemble_allocation_manifest.v1 · all gates passed: True.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lab</span>
+              <a href="labs.html#lab-autonomous_alpha_ensemble_lab">Inspect Lab &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lab" data-search="lab meta_labeling_bet_sizing_lab meta-labeling &amp; bet-sizing lab labs/meta_labeling_bet_sizing_lab.py algo_trading.meta_labeling_bet_sizing.v1">
+            <div>
+              <span class="sd-badge is-pass">Quant Lab</span>
+              <h3>Meta-Labeling &amp; Bet-Sizing Lab</h3>
+              <p>Deterministic lab (labs/meta_labeling_bet_sizing_lab.py) · schema algo_trading.meta_labeling_bet_sizing.v1 · all gates passed: True.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lab</span>
+              <a href="labs.html#lab-meta_labeling_bet_sizing_lab">Inspect Lab &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lab" data-search="lab multi_regime_strategy_factory multi-regime strategy factory labs/multi_regime_strategy_factory.py algo_trading.multi_regime_alpha_signals.v2">
+            <div>
+              <span class="sd-badge is-pass">Quant Lab</span>
+              <h3>Multi-Regime Strategy Factory</h3>
+              <p>Deterministic lab (labs/multi_regime_strategy_factory.py) · schema algo_trading.multi_regime_alpha_signals.v2 · all gates passed: True.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lab</span>
+              <a href="labs.html#lab-multi_regime_strategy_factory">Inspect Lab &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lab" data-search="lab portfolio_optimization_impact_lab portfolio optimization &amp; market-impact lab labs/portfolio_optimization_impact_lab.py algo_trading.portfolio_optimization_impact.v1">
+            <div>
+              <span class="sd-badge is-pass">Quant Lab</span>
+              <h3>Portfolio Optimization &amp; Market-Impact Lab</h3>
+              <p>Deterministic lab (labs/portfolio_optimization_impact_lab.py) · schema algo_trading.portfolio_optimization_impact.v1 · all gates passed: True.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lab</span>
+              <a href="labs.html#lab-portfolio_optimization_impact_lab">Inspect Lab &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lab" data-search="lab purged_walkforward_alpha_suite purged walk-forward alpha suite labs/purged_walkforward_alpha_suite.py algo_trading.purged_walkforward_alpha_suite.v1">
+            <div>
+              <span class="sd-badge is-pass">Quant Lab</span>
+              <h3>Purged Walk-Forward Alpha Suite</h3>
+              <p>Deterministic lab (labs/purged_walkforward_alpha_suite.py) · schema algo_trading.purged_walkforward_alpha_suite.v1 · all gates passed: True.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lab</span>
+              <a href="labs.html#lab-purged_walkforward_alpha_suite">Inspect Lab &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lab" data-search="lab stat_arb_cointegration_lab stat-arb &amp; cointegration microstructure lab labs/stat_arb_cointegration_lab.py algo_trading.stat_arb_cointegration.v1">
+            <div>
+              <span class="sd-badge is-pass">Quant Lab</span>
+              <h3>Stat-Arb &amp; Cointegration Microstructure Lab</h3>
+              <p>Deterministic lab (labs/stat_arb_cointegration_lab.py) · schema algo_trading.stat_arb_cointegration.v1 · all gates passed: True.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lab</span>
+              <a href="labs.html#lab-stat_arb_cointegration_lab">Inspect Lab &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lesson" data-search="lesson 01-market-object lesson 1: the market object before writing a signal or indicator, you must represent what the market actually offers at a single timestamp: a two-sided quote (`bid` and `ask`), available size, and a mark price used to value open inventory.">
+            <div>
+              <span class="sd-badge">Lesson</span>
+              <h3>Lesson 1: The Market Object</h3>
+              <p>Before writing a signal or indicator, you must represent what the market actually offers at a single timestamp: a two-sided quote (`bid` and `ask`), available size, and a mark price used to value open inventory.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lesson</span>
+              <a href="../lessons/01-market-object.md">Open Lesson &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lesson" data-search="lesson 02-signal-to-order lesson 2: signal to order a signal is only an opinion (`[-1, +1]`). an order is an instruction to a broker/venue (`buy 350 shares`). a fill is what actually executes after spread and slippage. keeping these three objects separate prevents silent strategy bugs.">
+            <div>
+              <span class="sd-badge">Lesson</span>
+              <h3>Lesson 2: Signal To Order</h3>
+              <p>A signal is only an opinion (`[-1, +1]`). An order is an instruction to a broker/venue (`Buy 350 shares`). A fill is what actually executes after spread and slippage. Keeping these three objects separate prevents silent strategy bugs.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lesson</span>
+              <a href="../lessons/02-signal-to-order.md">Open Lesson &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lesson" data-search="lesson 03-backtest-accounting lesson 3: backtest accounting a backtest is not a list of percentage returns — it is a cash and inventory ledger updated on every fill and marked to market on every bar. the most common backtest bug is double-counting spread and slippage by baking them into the fill price *and* subtracting them from cash a second time.">
+            <div>
+              <span class="sd-badge">Lesson</span>
+              <h3>Lesson 3: Backtest Accounting</h3>
+              <p>A backtest is not a list of percentage returns — it is a cash and inventory ledger updated on every fill and marked to market on every bar. The most common backtest bug is double-counting spread and slippage by baking them into the fill price *and* subtracting them from cash a second time.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lesson</span>
+              <a href="../lessons/03-backtest-accounting.md">Open Lesson &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="lesson" data-search="lesson 04-risk-and-sizing lesson 4: risk and sizing risk management is not an afterthought applied after a loss — it is a pre-trade constraint that bounds position size, loss budget, and stand-down conditions before an order reaches the venue.">
+            <div>
+              <span class="sd-badge">Lesson</span>
+              <h3>Lesson 4: Risk And Sizing</h3>
+              <p>Risk management is not an afterthought applied after a loss — it is a pre-trade constraint that bounds position size, loss budget, and stand-down conditions before an order reaches the venue.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>lesson</span>
+              <a href="../lessons/04-risk-and-sizing.md">Open Lesson &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="ml4t" data-search="ml4t code first principles quotes signal execution accounting">
+            <div>
+              <span class="sd-badge">ML4T Tutorial</span>
+              <h3>ML4T Code First Principles</h3>
+              <p>From raw OHLCV quotes and point-in-time joins to signal construction and cost-aware execution accounting.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>ml4t</span>
+              <a href="../ml4t-code-first-principles.html">Open Resource &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="ml4t" data-search="ml4t deep code purged cross validation factor backtesting slippage">
+            <div>
+              <span class="sd-badge">ML4T Deep Dive</span>
+              <h3>ML4T Deep Code Tutorial</h3>
+              <p>Walk-through of purged cross-validation, feature engineering, factor portfolios, and slippage-adjusted backtesting.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>ml4t</span>
+              <a href="../ml4t-deep-code-tutorial.html">Open Resource &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="ml4t" data-search="ml4t source derived 3rd edition reference machine learning trading">
+            <div>
+              <span class="sd-badge">ML4T Reference</span>
+              <h3>ML4T Source-Derived Tutorial (3rd Edition)</h3>
+              <p>Comprehensive chapter-by-chapter engineering reference derived from Machine Learning for Trading (3rd Edition).</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>ml4t</span>
+              <a href="../ml4t-source-derived-tutorial.html">Open Resource &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card" data-category="ml4t" data-search="interactive simulator ledger cash equity spread slippage commission">
+            <div>
+              <span class="sd-badge">Interactive Simulator</span>
+              <h3>Interactive Signal-to-Fill Ledger Simulator</h3>
+              <p>Live browser simulator demonstrating quote spread, slippage, commission, and zero-double-counting cash equity reconciliation.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>ml4t</span>
+              <a href="../index.html">Open Resource &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap sd-footer-inner">
+      <div>Algorithmic Trading First Principles · Signal Desk Quant Studio (v56.0)</div>
+      <div class="sd-mono">summary.json sha256: d6ceddb1dbaa44c9 · <a href="manifest.json">manifest.json</a></div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    'use strict';
+    var input = document.getElementById('explorer-query');
+    var buttons = [].slice.call(document.querySelectorAll('.sd-filter-btn'));
+    var cards = [].slice.call(document.querySelectorAll('#explorer-grid .sd-item-card'));
+    var countEl = document.getElementById('explorer-count');
+    if (!input || !cards.length) return;
+    var activeCat = 'all';
+    function update() {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var cat = card.getAttribute('data-category');
+        var hay = (card.getAttribute('data-search') || '') + ' ' + card.textContent.toLowerCase();
+        var okCat = activeCat === 'all' || cat === activeCat;
+        var okQ = !q || hay.indexOf(q) !== -1;
+        card.hidden = !(okCat && okQ);
+        if (!card.hidden) shown += 1;
+      });
+      if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' modules';
+    }
+    input.addEventListener('input', update);
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCat = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        update();
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

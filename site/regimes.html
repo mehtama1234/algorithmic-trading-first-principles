@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regimes · Signal Desk Quant Studio</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="kit/course.js" defer></script>
+  <script src="kit/charts.js" defer></script>
+</head>
+<body>
+  <div class="sd-constellation" role="banner" aria-label="Quant Constellation">
+    <div class="sd-constellation-inner">
+      <div class="sd-constellation-nodes">
+        <span>Signal Desk Constellation</span>
+        <span class="sd-node-pill is-here">Algorithmic Trading First Principles</span>
+        <span class="sd-node-pill">Damodaran Valuation Canon</span>
+        <span class="sd-node-pill">Sovereign Investing OS</span>
+      </div>
+      <div class="sd-constellation-meta">Zero-CDN · Pure Stdlib · Deterministic Labs</div>
+    </div>
+  </div>
+
+  <header class="sd-nav">
+    <div class="sd-nav-inner">
+      <a class="sd-brand" href="index.html">Signal Desk <span>Quant Studio</span></a>
+      <nav aria-label="Primary">
+        <ul class="sd-nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="regimes.html" aria-current="page">Regimes</a></li>
+          <li><a href="deep-reads.html">Deep Reads</a></li>
+          <li><a href="explorer.html">Explorer</a></li>
+        </ul>
+      </nav>
+      <div class="sd-nav-actions">
+        <button type="button" class="ck-theme" aria-label="Cycle color theme">Theme: auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sd-subhero">
+      <div class="sd-wrap">
+        <p class="sd-eyebrow">Layer 3 · Stress &amp; Microstructure Bridge</p>
+        <h1>4-Regime Stress &amp; Microstructure Reality Check</h1>
+        <p>
+          Paper backtests fail in production when calm-market midpoint fills meet liquidity dry-ups,
+          short-borrow spikes, square-root market impact, and unmonitored alpha decay.
+        </p>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <div class="sd-wrap">
+        <div class="sd-section-head">
+          <p class="sd-section-kicker">Macroeconomic Regimes</p>
+          <h2>Measured Friction Scaling Across Four Regimes</h2>
+          <p class="sd-section-intro">
+            In Credit Crunch stress, execution costs expand to 2.25x baseline and short borrow doubles,
+            compressing high-turnover sleeves unless turnover and impact are modeled up front.
+          </p>
+        </div>
+        <div class="sd-bridge-grid">
+          <article class="sd-bridge-card">
+            <p class="sd-section-kicker">transition_recovery</p>
+            <h3>Chop / Whipsaw Mean-Reversion</h3>
+            <dl class="sd-kv">
+              <dt>Execution Cost Multiplier</dt><dd>1.25x</dd>
+              <dt>Short Borrow Multiplier</dt><dd>1.15x</dd>
+              <dt>Monthly Market Vol</dt><dd>4.6%</dd>
+              <dt>Monthly Drift</dt><dd>+0.05%</dd>
+              <dt>Return Autocorrelation</dt><dd>-0.22</dd>
+            </dl>
+          </article>
+          <article class="sd-bridge-card is-stress">
+            <p class="sd-section-kicker">credit_stress</p>
+            <h3>Credit Crunch / Liquidity Stress</h3>
+            <dl class="sd-kv">
+              <dt>Execution Cost Multiplier</dt><dd>2.25x</dd>
+              <dt>Short Borrow Multiplier</dt><dd>2.00x</dd>
+              <dt>Monthly Market Vol</dt><dd>8.4%</dd>
+              <dt>Monthly Drift</dt><dd>-1.20%</dd>
+              <dt>Return Autocorrelation</dt><dd>+0.12</dd>
+            </dl>
+          </article>
+          <article class="sd-bridge-card is-stress">
+            <p class="sd-section-kicker">late_cycle_tightening</p>
+            <h3>Inflation &amp; Rate-Hike Shock</h3>
+            <dl class="sd-kv">
+              <dt>Execution Cost Multiplier</dt><dd>1.50x</dd>
+              <dt>Short Borrow Multiplier</dt><dd>1.35x</dd>
+              <dt>Monthly Market Vol</dt><dd>5.5%</dd>
+              <dt>Monthly Drift</dt><dd>-0.25%</dd>
+              <dt>Return Autocorrelation</dt><dd>+0.05</dd>
+            </dl>
+          </article>
+          <article class="sd-bridge-card">
+            <p class="sd-section-kicker">expansion</p>
+            <h3>Low-Volatility Bull / Expansion</h3>
+            <dl class="sd-kv">
+              <dt>Execution Cost Multiplier</dt><dd>1.00x</dd>
+              <dt>Short Borrow Multiplier</dt><dd>1.00x</dd>
+              <dt>Monthly Market Vol</dt><dd>3.1%</dd>
+              <dt>Monthly Drift</dt><dd>+0.95%</dd>
+              <dt>Return Autocorrelation</dt><dd>+0.08</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <div class="sd-wrap">
+        <div class="sd-section-head">
+          <p class="sd-section-kicker">Backtest vs. Production</p>
+          <h2>The Microstructure Bridge Table</h2>
+          <p class="sd-section-intro">
+            Four failure modes where naive research assumptions diverge from live execution, paired
+            with the exact measured guard enforced by our Python labs.
+          </p>
+        </div>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>Friction Dimension</th>
+                <th>Naive Backtest Assumption</th>
+                <th>Real-World Microstructure</th>
+                <th>Measured Lab Guard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Spread &amp; Slippage</strong></td>
+                <td>Midpoint close-to-close fills with fixed 0-2 bps friction.</td>
+                <td>Crossing bid/ask widens 1.5x in Inflation Shock and 2.25x in Credit Crunch.</td>
+                <td>Regime-scaled cost multipliers + cash-ledger conservation (no double-counting).</td>
+              </tr>
+              <tr>
+                <td><strong>Short Borrow &amp; Latency</strong></td>
+                <td>Symmetric long/short financing with instant zero-latency execution.</td>
+                <td>Hard-to-borrow rates double in stress; 1-2 bar latency erodes mean-reversion edge.</td>
+                <td>Stat-arb lab verifies strict net-PnL monotonicity across borrow and latency grids (True).</td>
+              </tr>
+              <tr>
+                <td><strong>Market Impact &amp; Capacity</strong></td>
+                <td>Infinite liquidity at the quote; linear AUM scaling.</td>
+                <td>Temporary + permanent Almgren-Chriss impact caps deployable AUM at ADV participation limits.</td>
+                <td>IS schedule cuts utility cost to $4,559 vs. TWAP $5,575; ADV ceilings enforced.</td>
+              </tr>
+              <tr>
+                <td><strong>Alpha Decay</strong></td>
+                <td>Static in-sample weights held forever without degradation monitoring.</td>
+                <td>Crowded signals decay abruptly after publication or regime transition.</td>
+                <td>Online CUSUM hits 166.59 &gt; h=13.0 at bar 354 and retires decoy to 0.0% weight.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap sd-footer-inner">
+      <div>Algorithmic Trading First Principles · Signal Desk Quant Studio (v56.0)</div>
+      <div class="sd-mono">summary.json sha256: d6ceddb1dbaa44c9 · <a href="manifest.json">manifest.json</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>

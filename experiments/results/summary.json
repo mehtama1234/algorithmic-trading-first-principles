@@ -1,0 +1,817 @@
+{
+  "charts_by_lab": {
+    "autonomous_alpha_ensemble_lab": [
+      {
+        "axisLabel": "Annualized OOS Net Sharpe Ratio",
+        "desc": "Regime-conditioned risk-parity ensemble outperforms every individual active sleeve net of turnover costs.",
+        "id": "ensemble-vs-sleeves-sharpe",
+        "items": [
+          {
+            "display": "3.275",
+            "em": true,
+            "label": "Autonomous Ensemble (4 active)",
+            "value": 3.275
+          },
+          {
+            "display": "1.925",
+            "label": "Stat-Arb Cointegration",
+            "value": 1.925
+          },
+          {
+            "display": "1.704",
+            "label": "Walk-Forward Momentum",
+            "value": 1.704
+          },
+          {
+            "display": "1.444",
+            "label": "Meta-Labeled Quality",
+            "value": 1.444
+          },
+          {
+            "display": "1.263",
+            "label": "Multi-Regime Trend/Value",
+            "value": 1.263
+          }
+        ],
+        "source": "labs/autonomous_alpha_ensemble_lab.py (seed=2026, 640 periods)",
+        "title": "Autonomous Ensemble vs. Single-Sleeve OOS Net Sharpe",
+        "type": "bars"
+      },
+      {
+        "axisLabel": "Peak One-Sided CUSUM Statistic",
+        "desc": "Decaying overfit decoy breaches h=13.0 at bar 354 and is retired to 0.0% weight; zero false retirements.",
+        "id": "cusum-decoy-retirement",
+        "items": [
+          {
+            "display": "166.59 (retired)",
+            "em": true,
+            "label": "Decaying Decoy (RETIRED @354)",
+            "value": 166.59
+          },
+          {
+            "display": "13.00 (gate)",
+            "label": "CUSUM Retirement Gate (h)",
+            "value": 13.0
+          },
+          {
+            "display": "6.13 (active)",
+            "label": "Walk Forward Momentum",
+            "value": 6.13
+          },
+          {
+            "display": "5.89 (active)",
+            "label": "Multi Regime Trend Value",
+            "value": 5.89
+          },
+          {
+            "display": "6.80 (active)",
+            "label": "Stat Arb Cointegration",
+            "value": 6.8
+          },
+          {
+            "display": "5.42 (active)",
+            "label": "Meta Labeled Quality",
+            "value": 5.42
+          }
+        ],
+        "source": "labs/autonomous_alpha_ensemble_lab.py (online Page-Hinkley/CUSUM)",
+        "title": "CUSUM Peak Decay Statistic by Sleeve (Threshold h = 13.0)",
+        "type": "bars"
+      }
+    ],
+    "meta_labeling_bet_sizing_lab": [
+      {
+        "axisLabel": "OOS Classification Score (0 to 1)",
+        "desc": "L2 meta-model raises OOS F1 from 0.650 to 0.786 (+0.136) and precision from 0.481 to 0.733.",
+        "id": "meta-labeling-f1-lift",
+        "items": [
+          {
+            "display": "0.786 (+0.136)",
+            "em": true,
+            "label": "Meta-Labeled F1 (Calibrated)",
+            "value": 0.786
+          },
+          {
+            "display": "0.650",
+            "label": "Raw Primary Signal F1",
+            "value": 0.65
+          },
+          {
+            "display": "0.733",
+            "em": true,
+            "label": "Meta-Labeled Precision",
+            "value": 0.733
+          },
+          {
+            "display": "0.481",
+            "label": "Raw Primary Precision",
+            "value": 0.481
+          }
+        ],
+        "max": 1.0,
+        "source": "labs/meta_labeling_bet_sizing_lab.py (Triple-Barrier + Purged MDA)",
+        "title": "Meta-Labeling OOS Classification & Precision Lift",
+        "type": "bars"
+      }
+    ],
+    "multi_regime_strategy_factory": [
+      {
+        "axisLabel": "Execution Cost Multiplier vs. Calm Baseline (\u00d7)",
+        "desc": "Execution friction scales 2.25\u00d7 and short borrow doubles in Credit Crunch compared to Low-Vol Bull.",
+        "id": "regime-cost-multipliers",
+        "items": [
+          {
+            "display": "2.25\u00d7 exec / 2.00\u00d7 borrow",
+            "em": true,
+            "label": "Credit Crunch / Liquidity Stress",
+            "value": 2.25
+          },
+          {
+            "display": "1.50\u00d7 exec / 1.35\u00d7 borrow",
+            "label": "Inflation & Rate-Hike Shock",
+            "value": 1.5
+          },
+          {
+            "display": "1.25\u00d7 exec / 1.15\u00d7 borrow",
+            "label": "Chop / Whipsaw Mean-Reversion",
+            "value": 1.25
+          },
+          {
+            "display": "1.00\u00d7 exec / 1.00\u00d7 borrow",
+            "label": "Low-Volatility Bull / Expansion",
+            "value": 1.0
+          }
+        ],
+        "source": "labs/multi_regime_strategy_factory.py (4 macroeconomic regimes)",
+        "title": "4-Regime Microstructure Execution & Borrow Cost Multipliers",
+        "type": "bars"
+      }
+    ],
+    "portfolio_optimization_impact_lab": [
+      {
+        "axisLabel": "Mean OOS Annualized Variance (\u00d71000, lower is better)",
+        "desc": "HRP cuts OOS variance by 18.04% vs. unconstrained Markowitz and 9.00% vs. long-only MVO.",
+        "id": "hrp-vs-markowitz-variance",
+        "items": [
+          {
+            "display": "8.44 (-18.0%)",
+            "em": true,
+            "label": "HRP (Hierarchical Risk Parity)",
+            "value": 8.44
+          },
+          {
+            "display": "9.28",
+            "label": "Markowitz Long-Only MVO",
+            "value": 9.28
+          },
+          {
+            "display": "10.30",
+            "label": "Markowitz Unconstrained MVO",
+            "value": 10.3
+          }
+        ],
+        "source": "labs/portfolio_optimization_impact_lab.py (seed=2026, 25 OOS trials)",
+        "title": "HRP vs. Markowitz Out-of-Sample Portfolio Variance (25 MC Trials)",
+        "type": "bars"
+      },
+      {
+        "axisLabel": "Risk-Adjusted Cost Utility in USD (lower is better)",
+        "desc": "Implementation Shortfall (IS) front-loads execution to cut timing-risk variance and beat both TWAP and VWAP utility.",
+        "id": "almgren-chriss-utility",
+        "items": [
+          {
+            "display": "$4,559",
+            "em": true,
+            "label": "Implementation Shortfall (IS)",
+            "value": 4559.4
+          },
+          {
+            "display": "$5,513",
+            "label": "VWAP Schedule",
+            "value": 5513.4
+          },
+          {
+            "display": "$5,575",
+            "label": "TWAP Schedule",
+            "value": 5575.0
+          }
+        ],
+        "source": "labs/portfolio_optimization_impact_lab.py ($5M parent order, 10 slices)",
+        "title": "Almgren-Chriss Execution Schedule Risk-Cost Utility (USD)",
+        "type": "bars"
+      }
+    ],
+    "purged_walkforward_alpha_suite": [
+      {
+        "axisLabel": "OOS Net Sharpe Ratio (floor at 0 for bar width)",
+        "desc": "Canonical alpha sleeves retain positive net Sharpe after spread/slippage/commission; overfit noise control collapses to -0.600.",
+        "id": "purged-wf-sharpe",
+        "items": [
+          {
+            "display": "2.078 (PBO 0.0)",
+            "em": true,
+            "label": "Quality Fcf Momentum",
+            "value": 2.078
+          },
+          {
+            "display": "2.070 (PBO 0.2)",
+            "em": true,
+            "label": "Pead Earnings Drift",
+            "value": 2.07
+          },
+          {
+            "display": "3.282 (PBO 0.0)",
+            "em": true,
+            "label": "Low Vol Defensive",
+            "value": 3.282
+          },
+          {
+            "display": "-0.600 (PBO 0.8)",
+            "em": false,
+            "label": "Overfit Noise Control",
+            "value": 0.0
+          }
+        ],
+        "source": "labs/purged_walkforward_alpha_suite.py (seed=2026, 120 periods)",
+        "title": "Purged Walk-Forward OOS Net Sharpe (5 Folds, Purge=2, Embargo=2)",
+        "type": "bars"
+      }
+    ],
+    "stat_arb_cointegration_lab": [
+      {
+        "axisLabel": "Absolute OOS ADF t-statistic (higher = stronger stationarity)",
+        "desc": "All 3 genuine pairs clear the 5% critical value (|t| > 3.36); all 3 spurious/random-walk decoys are rejected.",
+        "id": "cointegration-decoy-rejection",
+        "items": [
+          {
+            "display": "-4.76 (pass)",
+            "em": true,
+            "label": "Coint Static Pair",
+            "value": 4.76
+          },
+          {
+            "display": "-5.45 (pass)",
+            "em": true,
+            "label": "Coint Drifting Hedge Pair",
+            "value": 5.45
+          },
+          {
+            "display": "-5.65 (pass)",
+            "em": true,
+            "label": "Coint Fast Ou Pair",
+            "value": 5.65
+          },
+          {
+            "display": "-3.36 (gate)",
+            "label": "5% Critical Gate (|t|)",
+            "value": 3.36
+          },
+          {
+            "display": "-2.28 (reject)",
+            "label": "Decoy Independent Random Walks",
+            "value": 2.28
+          },
+          {
+            "display": "-0.74 (reject)",
+            "label": "Decoy Structural Break Pair",
+            "value": 0.74
+          },
+          {
+            "display": "-3.59 (reject)",
+            "label": "Decoy Diverging Unit Root Pair",
+            "value": 3.59
+          }
+        ],
+        "source": "labs/stat_arb_cointegration_lab.py (seed=2026, 600 bars)",
+        "title": "Engle-Granger OOS Spread |ADF t-stat| \u2014 Cointegrated Pairs vs. Decoys",
+        "type": "bars"
+      }
+    ]
+  },
+  "headline": {
+    "best_single_sleeve_net_sharpe": 1.925,
+    "cusum_decoys_retired_pct": 100.0,
+    "ensemble_net_sharpe": 3.275,
+    "hrp_variance_reduction_pct": 18.04,
+    "kalman_rmse_improvement_ratio": 35.83,
+    "labs_executed": 6,
+    "labs_passed": 6,
+    "meta_labeling_f1_lift": 0.136,
+    "meta_labeling_net_sharpe": 6.533,
+    "stat_arb_decoy_rejection_pct": 100.0
+  },
+  "labs": {
+    "autonomous_alpha_ensemble_lab": {
+      "active_sleeves": [
+        "walk_forward_momentum",
+        "multi_regime_trend_value",
+        "stat_arb_cointegration",
+        "meta_labeled_quality"
+      ],
+      "all_gates_passed": true,
+      "best_single_sleeve_id": "stat_arb_cointegration",
+      "best_single_sleeve_net_sharpe": 1.925,
+      "config": {
+        "cost_bps_per_turnover": 8.0,
+        "cov_window": 60,
+        "cusum": {
+          "drift_allowance": 0.45,
+          "min_baseline_periods": 60,
+          "min_eval_periods": 10,
+          "periods_per_year": 252.0,
+          "rolling_sharpe_ceiling": -1.0,
+          "rolling_window": 35,
+          "threshold_h": 13.0
+        },
+        "n_periods": 640,
+        "oos_periods": 384,
+        "periods_per_year": 252.0,
+        "regime_window": 24,
+        "seed": 2026,
+        "train_periods": 256,
+        "train_ratio": 0.4
+      },
+      "ensemble_net_sharpe": 3.275,
+      "gate_summary": {
+        "all_gates_passed": true,
+        "capacity_caps_respected_passed": true,
+        "cost_accounting_conserved_passed": true,
+        "decoy_100pct_retired_passed": true,
+        "decoy_sleeves_retired": 1,
+        "decoy_sleeves_tested": 1,
+        "ensemble_beats_all_single_sleeves_passed": true,
+        "ensemble_beats_unpruned_ew_passed": true,
+        "false_retirements": 0,
+        "max_capacity_violation": 0.0,
+        "max_weight_sum_error": 2.220446049250313e-16,
+        "retired_sleeves_zero_weight_passed": true,
+        "weights_sum_to_one_passed": true,
+        "zero_false_retirements_passed": true
+      },
+      "retired_sleeves": [
+        "decaying_overfit_decoy"
+      ],
+      "schema_version": "ensemble_allocation_manifest.v1",
+      "script": "labs/autonomous_alpha_ensemble_lab.py",
+      "sharpe_outperformance_vs_best_single": 1.35,
+      "sleeves": [
+        {
+          "capacity_cap": 0.4,
+          "cusum_max": 6.13,
+          "cusum_threshold": 13.0,
+          "detected_at_period": null,
+          "is_decaying_decoy": false,
+          "oos_net_sharpe": 1.7045,
+          "sleeve_id": "walk_forward_momentum",
+          "sleeve_type": "purged_walkforward_momentum",
+          "status": "ACTIVE",
+          "target_weight": 0.1958
+        },
+        {
+          "capacity_cap": 0.38,
+          "cusum_max": 5.89,
+          "cusum_threshold": 13.0,
+          "detected_at_period": null,
+          "is_decaying_decoy": false,
+          "oos_net_sharpe": 1.2634,
+          "sleeve_id": "multi_regime_trend_value",
+          "sleeve_type": "multi_regime_trend_value",
+          "status": "ACTIVE",
+          "target_weight": 0.124
+        },
+        {
+          "capacity_cap": 0.35,
+          "cusum_max": 6.8,
+          "cusum_threshold": 13.0,
+          "detected_at_period": null,
+          "is_decaying_decoy": false,
+          "oos_net_sharpe": 1.9253,
+          "sleeve_id": "stat_arb_cointegration",
+          "sleeve_type": "stat_arb_cointegration",
+          "status": "ACTIVE",
+          "target_weight": 0.2602
+        },
+        {
+          "capacity_cap": 0.42,
+          "cusum_max": 5.42,
+          "cusum_threshold": 13.0,
+          "detected_at_period": null,
+          "is_decaying_decoy": false,
+          "oos_net_sharpe": 1.444,
+          "sleeve_id": "meta_labeled_quality",
+          "sleeve_type": "meta_labeled_quality",
+          "status": "ACTIVE",
+          "target_weight": 0.42
+        },
+        {
+          "capacity_cap": 0.3,
+          "cusum_max": 166.59,
+          "cusum_threshold": 13.0,
+          "detected_at_period": 354,
+          "is_decaying_decoy": true,
+          "oos_net_sharpe": -7.9646,
+          "sleeve_id": "decaying_overfit_decoy",
+          "sleeve_type": "synthetic_decaying_decoy",
+          "status": "RETIRED_ALPHA_DECAY",
+          "target_weight": 0.0
+        }
+      ],
+      "title": "Self-Pruning Autonomous Alpha Ensemble Lab",
+      "unpruned_equal_weight_net_sharpe": -1.921
+    },
+    "meta_labeling_bet_sizing_lab": {
+      "all_gates_passed": true,
+      "calibration": {
+        "brier_score": 0.156,
+        "brier_skill_score": 0.3753,
+        "expected_calibration_error": 0.0644
+      },
+      "config": {
+        "cost_model": {
+          "commission_bps": 1.0,
+          "periods_per_year": 252,
+          "round_trip_cost_rate": 0.0012,
+          "slippage_bps": 3.0,
+          "spread_bps": 4.0
+        },
+        "n_bars": 1000,
+        "seed": 2026,
+        "train_ratio": 0.55,
+        "triple_barrier": {
+          "min_vol": 0.0001,
+          "profit_take_mult": 1.5,
+          "stop_loss_mult": 1.5,
+          "vertical_horizon_bars": 10,
+          "vol_lookback": 20
+        }
+      },
+      "f1_improvement": 0.1357,
+      "gate_summary": {
+        "all_gates_passed": true,
+        "bet_sizing_bounds_and_monotonicity_passed": true,
+        "cost_accounting_conserved_passed": true,
+        "every_event_single_barrier_passed": true,
+        "informative_features_retained_passed": true,
+        "meta_improves_net_f1_passed": true,
+        "meta_improves_net_sharpe_passed": true,
+        "noise_features_mda_nonpositive_passed": true,
+        "noise_features_pruned": 3,
+        "noise_features_tested": 3,
+        "noise_pruning_rate": 1.0,
+        "purged_cv_zero_overlap_passed": true
+      },
+      "meta_labeled_calibrated": {
+        "f1": 0.7857,
+        "net_sharpe": 6.5331,
+        "precision": 0.7333,
+        "recall": 0.8462,
+        "trades_taken": 75
+      },
+      "meta_labeled_fixed": {
+        "f1": 0.7857,
+        "net_sharpe": 5.4427,
+        "precision": 0.7333,
+        "recall": 0.8462,
+        "trades_taken": 75
+      },
+      "net_sharpe_improvement_calibrated": 7.7393,
+      "purged_mda_pruned": [
+        "noise_gaussian_1",
+        "noise_uniform_2",
+        "noise_ar1_3"
+      ],
+      "purged_mda_retained": [
+        "macro_trend_alignment",
+        "order_flow_alignment",
+        "carry_momentum_alignment"
+      ],
+      "raw_primary": {
+        "f1": 0.65,
+        "net_sharpe": -1.2062,
+        "precision": 0.4815,
+        "recall": 1.0,
+        "trades_taken": 135
+      },
+      "schema_version": "algo_trading.meta_labeling_bet_sizing.v1",
+      "script": "labs/meta_labeling_bet_sizing_lab.py",
+      "title": "Meta-Labeling & Bet-Sizing Lab",
+      "triple_barrier_events": 298
+    },
+    "multi_regime_strategy_factory": {
+      "all_gates_passed": true,
+      "config": {
+        "base_borrow_bps_annual": 50.0,
+        "base_commission_bps": 2.0,
+        "base_slippage_bps": 10.0,
+        "base_spread_bps": 8.0,
+        "embargo_bars": 2,
+        "n_folds": 5,
+        "n_periods": 240,
+        "periods_per_year": 12.0,
+        "purge_bars": 2,
+        "seed": 2026,
+        "thresholds": {
+          "max_credit_crunch_drawdown": 0.35,
+          "max_pbo": 0.35,
+          "min_deflated_sharpe_prob": 0.85,
+          "min_oos_net_sharpe": 0.5,
+          "min_positive_fold_ratio": 0.6,
+          "min_surviving_regimes": 3
+        }
+      },
+      "gate_summary": {
+        "all_promoted_survive_dsr_pbo": true,
+        "canonical_strategies_tested": 4,
+        "exported_strategy_count": 4,
+        "noise_controls_rejected": 3,
+        "noise_controls_tested": 3,
+        "noise_rejection_rate": 1.0,
+        "promoted_strategies": [
+          "quality_fcf_momentum",
+          "pead_earnings_drift",
+          "low_vol_defensive",
+          "macro_carry_trend_overlay"
+        ],
+        "total_strategies_evaluated": 7
+      },
+      "regime_counts": {
+        "chop": 60,
+        "credit_crunch": 60,
+        "inflation_rate_shock": 60,
+        "low_vol_bull": 60
+      },
+      "regimes": {
+        "chop": {
+          "autocorrelation": -0.22,
+          "borrow_multiplier": 1.15,
+          "cost_multiplier": 1.25,
+          "investing_os_alias": "transition_recovery",
+          "label": "Chop / Whipsaw Mean-Reversion",
+          "market_drift_monthly": 0.0005,
+          "market_vol_monthly": 0.046
+        },
+        "credit_crunch": {
+          "autocorrelation": 0.12,
+          "borrow_multiplier": 2.0,
+          "cost_multiplier": 2.25,
+          "investing_os_alias": "credit_stress",
+          "label": "Credit Crunch / Liquidity Stress",
+          "market_drift_monthly": -0.012,
+          "market_vol_monthly": 0.084
+        },
+        "inflation_rate_shock": {
+          "autocorrelation": 0.05,
+          "borrow_multiplier": 1.35,
+          "cost_multiplier": 1.5,
+          "investing_os_alias": "late_cycle_tightening",
+          "label": "Inflation & Rate-Hike Shock",
+          "market_drift_monthly": -0.0025,
+          "market_vol_monthly": 0.055
+        },
+        "low_vol_bull": {
+          "autocorrelation": 0.08,
+          "borrow_multiplier": 1.0,
+          "cost_multiplier": 1.0,
+          "investing_os_alias": "expansion",
+          "label": "Low-Volatility Bull / Expansion",
+          "market_drift_monthly": 0.0095,
+          "market_vol_monthly": 0.031
+        }
+      },
+      "schema_version": "algo_trading.multi_regime_alpha_signals.v2",
+      "script": "labs/multi_regime_strategy_factory.py",
+      "title": "Multi-Regime Strategy Factory"
+    },
+    "portfolio_optimization_impact_lab": {
+      "all_gates_passed": true,
+      "capacity_ceilings": [
+        {
+          "binding_constraint": "adv_participation_cap",
+          "gross_alpha_bps_annual": 480.0,
+          "impact_drag_bps_at_ceiling": 32.64,
+          "max_deployable_aum_usd": 151666666.67,
+          "net_alpha_bps_at_ceiling": 447.36,
+          "strategy_name": "cross_sectional_momentum"
+        },
+        {
+          "binding_constraint": "adv_participation_cap",
+          "gross_alpha_bps_annual": 320.0,
+          "impact_drag_bps_at_ceiling": 9.31,
+          "max_deployable_aum_usd": 722222222.22,
+          "net_alpha_bps_at_ceiling": 310.69,
+          "strategy_name": "quality_value_defensive"
+        },
+        {
+          "binding_constraint": "adv_participation_cap",
+          "gross_alpha_bps_annual": 650.0,
+          "impact_drag_bps_at_ceiling": 130.56,
+          "max_deployable_aum_usd": 75600000.0,
+          "net_alpha_bps_at_ceiling": 519.44,
+          "strategy_name": "short_term_mean_reversion"
+        }
+      ],
+      "config": {
+        "adv_usd": 100000000.0,
+        "bl_tau": 0.05,
+        "execution_slices": 10,
+        "n_mc_trials": 25,
+        "order_notional_usd": 5000000.0,
+        "risk_aversion_delta": 2.5,
+        "sample_periods": 20,
+        "seed": 2026,
+        "urgency_lambda": 1e-06
+      },
+      "execution_expected_cost_bps": {
+        "IS": 6.62,
+        "TWAP": 5.45,
+        "VWAP": 5.64
+      },
+      "execution_utility_usd": {
+        "IS": 4559.39,
+        "TWAP": 5575.0,
+        "VWAP": 5513.36
+      },
+      "gate_summary": {
+        "all_gates_passed": true,
+        "bl_uncertainty_bands_valid": true,
+        "capacity_ceiling_enforced_passed": true,
+        "execution_conservation_and_monotonicity_passed": true,
+        "hrp_beats_markowitz_oos_passed": true,
+        "psd_covariance_hygiene_passed": true,
+        "simplex_conservation_passed": true
+      },
+      "hrp_vs_markowitz": {
+        "hrp_win_rate_vs_unconstrained": 0.68,
+        "mean_oos_variance_hrp": 0.008442,
+        "mean_oos_variance_markowitz_long_only": 0.009277,
+        "mean_oos_variance_markowitz_unconstrained": 0.0103,
+        "variance_reduction_vs_long_only_pct": 9.0,
+        "variance_reduction_vs_unconstrained_pct": 18.04
+      },
+      "schema_version": "algo_trading.portfolio_optimization_impact.v1",
+      "script": "labs/portfolio_optimization_impact_lab.py",
+      "title": "Portfolio Optimization & Market-Impact Lab"
+    },
+    "purged_walkforward_alpha_suite": {
+      "all_gates_passed": true,
+      "best_canonical_sharpe": 3.2824,
+      "candidates": [
+        {
+          "cost_drag_cagr_delta": 0.0037,
+          "name": "quality_fcf_momentum",
+          "net_cagr": 0.1138,
+          "net_max_drawdown": 0.0352,
+          "net_sharpe": 2.0776,
+          "pbo": 0.0,
+          "positive_fold_ratio": 1.0,
+          "role": "canonical_alpha"
+        },
+        {
+          "cost_drag_cagr_delta": 0.0102,
+          "name": "pead_earnings_drift",
+          "net_cagr": 0.178,
+          "net_max_drawdown": 0.0642,
+          "net_sharpe": 2.07,
+          "pbo": 0.2,
+          "positive_fold_ratio": 1.0,
+          "role": "canonical_alpha"
+        },
+        {
+          "cost_drag_cagr_delta": 0.0016,
+          "name": "low_vol_defensive",
+          "net_cagr": 0.1287,
+          "net_max_drawdown": 0.0246,
+          "net_sharpe": 3.2824,
+          "pbo": 0.0,
+          "positive_fold_ratio": 1.0,
+          "role": "canonical_alpha"
+        },
+        {
+          "cost_drag_cagr_delta": 0.0119,
+          "name": "overfit_noise_control",
+          "net_cagr": -0.0641,
+          "net_max_drawdown": 0.5666,
+          "net_sharpe": -0.6004,
+          "pbo": 0.8,
+          "positive_fold_ratio": 0.2,
+          "role": "overfit_control"
+        }
+      ],
+      "canonical_count": 3,
+      "config": {
+        "base_commission_bps": 2.0,
+        "base_slippage_bps": 10.0,
+        "base_spread_bps": 8.0,
+        "embargo_bars": 2,
+        "n_folds": 5,
+        "n_periods": 120,
+        "periods_per_year": 12.0,
+        "purge_bars": 2,
+        "seed": 2026
+      },
+      "noise_control_count": 1,
+      "noise_control_sharpe": -0.6004,
+      "schema_version": "algo_trading.purged_walkforward_alpha_suite.v1",
+      "script": "labs/purged_walkforward_alpha_suite.py",
+      "title": "Purged Walk-Forward Alpha Suite"
+    },
+    "stat_arb_cointegration_lab": {
+      "all_gates_passed": true,
+      "cointegrated_pairs": [
+        {
+          "half_life": 7.75,
+          "in_sample_adf": -3.8034,
+          "oos_adf": -4.7556,
+          "oos_max_drawdown": 0.0273,
+          "oos_net_sharpe": 1.9451,
+          "pair_id": "coint_static_pair",
+          "promoted": true
+        },
+        {
+          "half_life": 4.9,
+          "in_sample_adf": -4.0118,
+          "oos_adf": -5.4502,
+          "oos_max_drawdown": 0.04,
+          "oos_net_sharpe": 1.9067,
+          "pair_id": "coint_drifting_hedge_pair",
+          "promoted": true
+        },
+        {
+          "half_life": 3.31,
+          "in_sample_adf": -5.4722,
+          "oos_adf": -5.654,
+          "oos_max_drawdown": 0.0388,
+          "oos_net_sharpe": 1.464,
+          "pair_id": "coint_fast_ou_pair",
+          "promoted": true
+        }
+      ],
+      "config": {
+        "cost_model": {
+          "adf_rolling_window": 60,
+          "borrow_bps_annual": 150.0,
+          "breakdown_adf_threshold": -1.5,
+          "commission_bps": 0.5,
+          "entry_z": 1.25,
+          "execution_cost_bps_one_way": 4.0,
+          "exit_z": 0.25,
+          "latency_slippage_bps": 1.5,
+          "periods_per_year": 252,
+          "spread_bps": 2.0,
+          "stop_loss_z": 4.0,
+          "z_lookback": 30
+        },
+        "n_bars": 600,
+        "seed": 2026,
+        "train_ratio": 0.5
+      },
+      "decoy_controls": [
+        {
+          "in_sample_adf": -2.6036,
+          "oos_adf": -2.2839,
+          "oos_net_sharpe": 0.2176,
+          "pair_id": "decoy_independent_random_walks",
+          "promoted": false
+        },
+        {
+          "in_sample_adf": -4.0084,
+          "oos_adf": -0.7401,
+          "oos_net_sharpe": 0.0,
+          "pair_id": "decoy_structural_break_pair",
+          "promoted": false
+        },
+        {
+          "in_sample_adf": -1.964,
+          "oos_adf": -3.5916,
+          "oos_net_sharpe": -1.602,
+          "pair_id": "decoy_diverging_unit_root_pair",
+          "promoted": false
+        }
+      ],
+      "gate_summary": {
+        "all_gates_passed": true,
+        "breakdown_stop_loss_verified": true,
+        "cointegrated_pairs_passed_adf": true,
+        "cointegrated_pairs_profitable_oos_net": true,
+        "cost_monotonicity_verified": true,
+        "decoy_rejection_rate": 1.0,
+        "decoys_rejected": 3,
+        "decoys_tested": 3,
+        "kalman_hedge_tracking_passed": true,
+        "ou_half_life_recovery_passed": true
+      },
+      "kalman_hedge_tracking": {
+        "drifting_kalman_oos_beta_rmse": 0.0217,
+        "drifting_static_ols_oos_beta_rmse": 0.7779,
+        "kalman_rmse_improvement_ratio": 35.83
+      },
+      "schema_version": "algo_trading.stat_arb_cointegration.v1",
+      "script": "labs/stat_arb_cointegration_lab.py",
+      "title": "Stat-Arb & Cointegration Microstructure Lab"
+    }
+  },
+  "repo": "algorithmic-trading-first-principles",
+  "schema_version": "signal_desk.quant_labs_summary.v1",
+  "sha256": "d6ceddb1dbaa44c959e353801fa7c6b8b637ef8b8cb63627fdee945da22a4631",
+  "track": "v56.0"
+}

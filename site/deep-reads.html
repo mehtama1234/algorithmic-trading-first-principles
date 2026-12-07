@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Reads · Signal Desk Quant Studio</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="kit/course.js" defer></script>
+  <script src="kit/charts.js" defer></script>
+</head>
+<body>
+  <div class="sd-constellation" role="banner" aria-label="Quant Constellation">
+    <div class="sd-constellation-inner">
+      <div class="sd-constellation-nodes">
+        <span>Signal Desk Constellation</span>
+        <span class="sd-node-pill is-here">Algorithmic Trading First Principles</span>
+        <span class="sd-node-pill">Damodaran Valuation Canon</span>
+        <span class="sd-node-pill">Sovereign Investing OS</span>
+      </div>
+      <div class="sd-constellation-meta">Zero-CDN · Pure Stdlib · Deterministic Labs</div>
+    </div>
+  </div>
+
+  <header class="sd-nav">
+    <div class="sd-nav-inner">
+      <a class="sd-brand" href="index.html">Signal Desk <span>Quant Studio</span></a>
+      <nav aria-label="Primary">
+        <ul class="sd-nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="regimes.html">Regimes</a></li>
+          <li><a href="deep-reads.html" aria-current="page">Deep Reads</a></li>
+          <li><a href="explorer.html">Explorer</a></li>
+        </ul>
+      </nav>
+      <div class="sd-nav-actions">
+        <button type="button" class="ck-theme" aria-label="Cycle color theme">Theme: auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sd-subhero">
+      <div class="sd-wrap">
+        <p class="sd-eyebrow">Layer 4 · Deep Reads &amp; Conceptual Arcs</p>
+        <h1>4-Beat Conceptual Arcs &amp; ML4T Reference Library</h1>
+        <p>
+          Every quantitative pillar follows the same four-beat discipline: start with the observable
+          market object, name the mechanical failure mode, state the mathematical gate, and anchor it
+          in measured out-of-sample lab proof.
+        </p>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <div class="sd-wrap">
+        <div class="sd-section-head">
+          <p class="sd-section-kicker">Conceptual Spine</p>
+          <h2>Four Quant Pillars</h2>
+        </div>
+        <article class="sd-arc" id="arc-market-accounting">
+          <h3>Pillar 1 · Market Objects, Order Routing &amp; Ledger Accounting</h3>
+          <div class="sd-beats">
+            <div class="sd-beat">
+              <p class="sd-beat-tag">1 · Observable Object</p>
+              <p>A tradable market state is a two-sided quote (bid, ask, size) plus a mark price—never a bare close price.</p>
+            </div>
+            <div class="sd-beat">
+              <p class="sd-beat-tag">2 · Failure Mode</p>
+              <p>Double-counting spread/slippage in both fill price and cash fees silently corrupts PnL and hides turnover drag.</p>
+            </div>
+            <div class="sd-beat">
+              <p class="sd-beat-tag">3 · Mathematical Gate</p>
+              <p>cash_after = cash_0 - (delta_q * fill_price) - commission; equity = cash_after + q * mark_price.</p>
+            </div>
+            <div class="sd-beat is-proof">
+              <p class="sd-beat-tag">4 · Measured Proof</p>
+              <p>Exact parity verified by `npm test` (computeTradingState) and zero cost-conservation error across all 6 Python labs.</p>
+            </div>
+          </div>
+        </article>
+        <article class="sd-arc" id="arc-purged-validation">
+          <h3>Pillar 2 · Purged Walk-Forward Validation &amp; Anti-Overfitting</h3>
+          <div class="sd-beats">
+            <div class="sd-beat">
+              <p class="sd-beat-tag">1 · Observable Object</p>
+              <p>Overlapping return labels and sequential regime persistence leak future information across standard k-fold splits.</p>
+            </div>
+            <div class="sd-beat">
+              <p class="sd-beat-tag">2 · Failure Mode</p>
+              <p>Evaluating dozens of variants on leaky splits promotes noise controls with high in-sample Sharpe that collapse live.</p>
+            </div>
+            <div class="sd-beat">
+              <p class="sd-beat-tag">3 · Mathematical Gate</p>
+              <p>Purged K-Fold (purge=2, embargo=2) paired with Deflated Sharpe Ratio (DSR) and Probability of Backtest Overfitting (PBO).</p>
+            </div>
+            <div class="sd-beat is-proof">
+              <p class="sd-beat-tag">4 · Measured Proof</p>
+              <p>Canonical alphas hold 2.07-3.28 OOS Net Sharpe while overfit_noise_control drops to -0.600 (PBO 0.80) and is rejected.</p>
+            </div>
+          </div>
+        </article>
+        <article class="sd-arc" id="arc-cointegration-meta">
+          <h3>Pillar 3 · Cointegration Microstructure &amp; Meta-Labeling</h3>
+          <div class="sd-beats">
+            <div class="sd-beat">
+              <p class="sd-beat-tag">1 · Observable Object</p>
+              <p>Relative-value spreads and primary directional triggers mix genuine structural edge with spurious correlation.</p>
+            </div>
+            <div class="sd-beat">
+              <p class="sd-beat-tag">2 · Failure Mode</p>
+              <p>Static OLS betas drift out-of-sample and unfiltered primary signals take low-precision trades that burn spread.</p>
+            </div>
+            <div class="sd-beat">
+              <p class="sd-beat-tag">3 · Mathematical Gate</p>
+              <p>Engle-Granger OOS ADF + Kalman state-space hedge + Triple-Barrier L2 meta-model with Gaussian-CDF bet sizing.</p>
+            </div>
+            <div class="sd-beat is-proof">
+              <p class="sd-beat-tag">4 · Measured Proof</p>
+              <p>3/3 stat-arb decoys rejected; Kalman cuts beta RMSE 35.8x; meta-labeling lifts F1 +0.136 to 0.786.</p>
+            </div>
+          </div>
+        </article>
+        <article class="sd-arc" id="arc-allocation-cusum">
+          <h3>Pillar 4 · HRP Allocation, Market Impact &amp; Online CUSUM Retirement</h3>
+          <div class="sd-beats">
+            <div class="sd-beat">
+              <p class="sd-beat-tag">1 · Observable Object</p>
+              <p>Sample covariance matrices are ill-conditioned in finite windows, and live alpha sleeves decay without warning.</p>
+            </div>
+            <div class="sd-beat">
+              <p class="sd-beat-tag">2 · Failure Mode</p>
+              <p>Unconstrained Markowitz amplifies estimation error into extreme weights; static ensembles bleed on dead sleeves.</p>
+            </div>
+            <div class="sd-beat">
+              <p class="sd-beat-tag">3 · Mathematical Gate</p>
+              <p>PSD covariance repair + Hierarchical Risk Parity + Almgren-Chriss execution + one-sided CUSUM (h=13.0) retirement.</p>
+            </div>
+            <div class="sd-beat is-proof">
+              <p class="sd-beat-tag">4 · Measured Proof</p>
+              <p>HRP cuts OOS variance 18.04%; autonomous ensemble achieves 3.275 Net Sharpe with 0 false retirements.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <div class="sd-wrap">
+        <div class="sd-section-head">
+          <p class="sd-section-kicker">Foundational Lessons</p>
+          <h2>First-Principles Course Lessons (lessons/)</h2>
+        </div>
+        <div class="sd-card-grid">
+          <article class="sd-item-card">
+            <div>
+              <span class="sd-badge">Course Lesson</span>
+              <h3>Lesson 1: The Market Object</h3>
+              <p>Before writing a signal or indicator, you must represent what the market actually offers at a single timestamp: a two-sided quote (`bid` and `ask`), available size, and a mark price used to value open inventory.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>01-market-object.md</span>
+              <a href="../lessons/01-market-object.md">Read Markdown &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card">
+            <div>
+              <span class="sd-badge">Course Lesson</span>
+              <h3>Lesson 2: Signal To Order</h3>
+              <p>A signal is only an opinion (`[-1, +1]`). An order is an instruction to a broker/venue (`Buy 350 shares`). A fill is what actually executes after spread and slippage. Keeping these three objects separate prevents silent strategy bugs.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>02-signal-to-order.md</span>
+              <a href="../lessons/02-signal-to-order.md">Read Markdown &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card">
+            <div>
+              <span class="sd-badge">Course Lesson</span>
+              <h3>Lesson 3: Backtest Accounting</h3>
+              <p>A backtest is not a list of percentage returns — it is a cash and inventory ledger updated on every fill and marked to market on every bar. The most common backtest bug is double-counting spread and slippage by baking them into the fill price *and* subtracting them from cash a second time.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>03-backtest-accounting.md</span>
+              <a href="../lessons/03-backtest-accounting.md">Read Markdown &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card">
+            <div>
+              <span class="sd-badge">Course Lesson</span>
+              <h3>Lesson 4: Risk And Sizing</h3>
+              <p>Risk management is not an afterthought applied after a loss — it is a pre-trade constraint that bounds position size, loss budget, and stand-down conditions before an order reaches the venue.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>04-risk-and-sizing.md</span>
+              <a href="../lessons/04-risk-and-sizing.md">Read Markdown &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <div class="sd-wrap">
+        <div class="sd-section-head">
+          <p class="sd-section-kicker">Source-Derived Code</p>
+          <h2>ML4T Tutorials &amp; Interactive Simulator</h2>
+        </div>
+        <div class="sd-card-grid">
+          <article class="sd-item-card">
+            <div>
+              <span class="sd-badge is-pass">ML4T Tutorial</span>
+              <h3>ML4T Code First Principles</h3>
+              <p>From raw OHLCV quotes and point-in-time joins to signal construction and cost-aware execution accounting.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>Local HTML</span>
+              <a href="../ml4t-code-first-principles.html">Open Tutorial &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card">
+            <div>
+              <span class="sd-badge is-pass">ML4T Deep Dive</span>
+              <h3>ML4T Deep Code Tutorial</h3>
+              <p>Walk-through of purged cross-validation, feature engineering, factor portfolios, and slippage-adjusted backtesting.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>Local HTML</span>
+              <a href="../ml4t-deep-code-tutorial.html">Open Tutorial &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card">
+            <div>
+              <span class="sd-badge is-pass">ML4T Reference</span>
+              <h3>ML4T Source-Derived Tutorial (3rd Edition)</h3>
+              <p>Comprehensive chapter-by-chapter engineering reference derived from Machine Learning for Trading (3rd Edition).</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>Local HTML</span>
+              <a href="../ml4t-source-derived-tutorial.html">Open Tutorial &rarr;</a>
+            </div>
+          </article>
+          <article class="sd-item-card">
+            <div>
+              <span class="sd-badge is-pass">Interactive Simulator</span>
+              <h3>Interactive Signal-to-Fill Ledger Simulator</h3>
+              <p>Live browser simulator demonstrating quote spread, slippage, commission, and zero-double-counting cash equity reconciliation.</p>
+            </div>
+            <div class="sd-item-meta">
+              <span>Local HTML</span>
+              <a href="../index.html">Open Tutorial &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap sd-footer-inner">
+      <div>Algorithmic Trading First Principles · Signal Desk Quant Studio (v56.0)</div>
+      <div class="sd-mono">summary.json sha256: d6ceddb1dbaa44c9 · <a href="manifest.json">manifest.json</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>

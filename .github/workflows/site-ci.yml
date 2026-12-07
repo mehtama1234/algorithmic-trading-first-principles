@@ -1,0 +1,71 @@
+name: Signal Desk Quant Studio CI & GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-site-ci
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run deterministic Zero-GPU lab experiments
+        run: python3 experiments/run_all.py
+
+      - name: Build Signal Desk Quant Studio static site
+        run: python3 scripts/build_site.py
+
+      - name: Verify generated site SHA-256 parity and hygiene
+        run: python3 scripts/verify_site.py
+
+      - name: Run Python unittest suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run Node.js smoke and accounting tests
+        run: npm test
+
+      - name: Configure GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload site/ artifact for GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build-and-verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy site/ to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
