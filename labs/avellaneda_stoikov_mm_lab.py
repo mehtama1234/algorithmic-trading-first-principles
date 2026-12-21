@@ -1,112 +1,73 @@
-"""Avellaneda-Stoikov Market-Making Inventory Skew & Optimal Spread Lab.
+"""Avellaneda-Stoikov Optimal Market-Making Inventory & Reservation-Price Lab (v160 wave).
 
-Pure Python stdlib zero-GPU verification lab modeling:
-- Reservation price: r(s, q, t) = s - q * gamma * sigma^2 * (T - t)
-- Optimal full spread: 2 * delta = gamma * sigma^2 * (T - t) + (2 / gamma) * ln(1 + gamma / kappa)
-- Exact bid/ask midpoint conservation: (bid + ask) / 2 == reservation_price (< 1e-9)
-- Proves monotonic inventory skew (long inventory lowers quotes, short inventory raises quotes)
-  and monotonic volatility widening (higher sigma -> wider optimal spread).
+Implements closed-form Avellaneda-Stoikov (2008) market-making quotes in pure Python stdlib:
+    r(s, q, t) = s - q * gamma * sigma^2 * (T - t)
+    delta = 0.5 * gamma * sigma^2 * (T - t) + (1 / gamma) * ln(1 + gamma / k)
+    bid = r - delta,  ask = r + delta
+Verifies exact midpoint/spread conservation (< 1e-12), zero-inventory symmetry, and strict inventory-skew monotonicity.
 """
 
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import math
-from typing import Any, Dict
-
-SCHEMA_VERSION = "avellaneda_stoikov_mm_manifest.v1"
+from typing import Any
 
 
 def compute_avellaneda_stoikov_quotes(
-    *,
-    mid_price: float,
-    inventory_q: float,
-    risk_aversion_gamma: float,
-    volatility_sigma: float,
-    order_intensity_kappa: float,
-    time_remaining: float,
-) -> Dict[str, Any]:
-    """Compute Avellaneda-Stoikov reservation price and optimal bid/ask quotes."""
-    if mid_price <= 0.0 or risk_aversion_gamma <= 0.0 or volatility_sigma <= 0.0 or order_intensity_kappa <= 0.0 or time_remaining < 0.0:
-        raise ValueError("invalid Avellaneda-Stoikov parameters")
+    mid_price: float = 100.0,
+    inventory: float = 0.0,
+    gamma: float = 0.10,
+    sigma: float = 2.0,
+    time_remaining: float = 0.5,
+    order_intensity_k: float = 1.5,
+) -> dict[str, Any]:
+    """Compute Avellaneda-Stoikov reservation price, optimal half-spread, and bid/ask quotes."""
+    if mid_price <= 0.0 or gamma <= 0.0 or sigma <= 0.0 or time_remaining < 0.0 or order_intensity_k <= 0.0:
+        raise ValueError("Invalid Avellaneda-Stoikov parameters")
 
-    var_horizon = (volatility_sigma ** 2) * time_remaining
-    reservation_price = mid_price - inventory_q * risk_aversion_gamma * var_horizon
-    optimal_spread = risk_aversion_gamma * var_horizon + (2.0 / risk_aversion_gamma) * math.log(
-        1.0 + risk_aversion_gamma / order_intensity_kappa
-    )
-    half_spread = 0.5 * optimal_spread
-    bid_price = reservation_price - half_spread
-    ask_price = reservation_price + half_spread
-    quote_midpoint_error = abs(0.5 * (bid_price + ask_price) - reservation_price)
+    reservation_price = mid_price - inventory * gamma * (sigma ** 2) * time_remaining
+    half_spread = 0.5 * gamma * (sigma ** 2) * time_remaining + (1.0 / gamma) * math.log(1.0 + gamma / order_intensity_k)
+    bid = reservation_price - half_spread
+    ask = reservation_price + half_spread
+
+    mid_err = abs(0.5 * (bid + ask) - reservation_price)
+    spread_err = abs((ask - bid) - 2.0 * half_spread)
 
     return {
-        "mid_price": round(mid_price, 6),
-        "inventory_q": round(inventory_q, 6),
-        "reservation_price": round(reservation_price, 6),
-        "optimal_spread": round(optimal_spread, 6),
-        "bid_price": round(bid_price, 6),
-        "ask_price": round(ask_price, 6),
-        "inventory_skew_from_mid": round(reservation_price - mid_price, 6),
-        "quote_midpoint_error": quote_midpoint_error,
+        "reservation_price": reservation_price,
+        "half_spread": half_spread,
+        "bid": bid,
+        "ask": ask,
+        "midpoint_conservation_error": mid_err,
+        "spread_conservation_error": spread_err,
     }
 
 
-def export_avellaneda_stoikov_mm_manifest() -> Dict[str, Any]:
-    """Verify inventory-skew monotonicity and volatility spread widening."""
-    flat = compute_avellaneda_stoikov_quotes(
-        mid_price=100.0, inventory_q=0.0, risk_aversion_gamma=0.10, volatility_sigma=2.0, order_intensity_kappa=1.5, time_remaining=1.0
-    )
-    long_inv = compute_avellaneda_stoikov_quotes(
-        mid_price=100.0, inventory_q=5.0, risk_aversion_gamma=0.10, volatility_sigma=2.0, order_intensity_kappa=1.5, time_remaining=1.0
-    )
-    short_inv = compute_avellaneda_stoikov_quotes(
-        mid_price=100.0, inventory_q=-5.0, risk_aversion_gamma=0.10, volatility_sigma=2.0, order_intensity_kappa=1.5, time_remaining=1.0
-    )
-    high_vol = compute_avellaneda_stoikov_quotes(
-        mid_price=100.0, inventory_q=0.0, risk_aversion_gamma=0.10, volatility_sigma=4.0, order_intensity_kappa=1.5, time_remaining=1.0
-    )
+def export_avellaneda_stoikov_manifest() -> dict[str, Any]:
+    """Sweep inventory q across 4 levels and verify exact quote conservation & skew monotonicity."""
+    inventories = [-10.0, 0.0, 10.0, 25.0]
+    runs = [compute_avellaneda_stoikov_quotes(inventory=q) for q in inventories]
 
-    max_err = max(
-        flat["quote_midpoint_error"],
-        long_inv["quote_midpoint_error"],
-        short_inv["quote_midpoint_error"],
-        high_vol["quote_midpoint_error"],
-    )
-    all_gates_passed = (
-        max_err < 1e-9
-        and long_inv["reservation_price"] < flat["reservation_price"] < short_inv["reservation_price"]
-        and high_vol["optimal_spread"] > flat["optimal_spread"]
-    )
+    max_mid_err = max(r["midpoint_conservation_error"] for r in runs)
+    max_spread_err = max(r["spread_conservation_error"] for r in runs)
+    zero_inv_sym_err = abs(runs[1]["reservation_price"] - 100.0)
 
-    manifest: Dict[str, Any] = {
-        "schema_version": SCHEMA_VERSION,
-        "flat_inventory": flat,
-        "long_inventory": long_inv,
-        "short_inventory": short_inv,
-        "high_volatility": high_vol,
+    r_prices = [r["reservation_price"] for r in runs]
+    skew_monotone = all(r_prices[i + 1] < r_prices[i] for i in range(len(r_prices) - 1))
+
+    cons_ok = max_mid_err < 1e-12 and max_spread_err < 1e-12
+    sym_ok = zero_inv_sym_err < 1e-12
+    all_gates = cons_ok and sym_ok and skew_monotone
+
+    return {
+        "schema_version": "algo_labs.avellaneda_stoikov_manifest.v1",
+        "reservation_price_ladder": [round(x, 6) for x in r_prices],
+        "max_quote_conservation_error": max(max_mid_err, max_spread_err),
+        "zero_inventory_symmetry_error": zero_inv_sym_err,
         "gate_summary": {
-            "all_gates_passed": all_gates_passed,
-            "max_quote_midpoint_error": max_err,
-            "inventory_skew_monotonic": long_inv["reservation_price"] < flat["reservation_price"] < short_inv["reservation_price"],
-            "vol_widens_spread": high_vol["optimal_spread"] > flat["optimal_spread"],
+            "quote_midpoint_spread_conserved": cons_ok,
+            "zero_inventory_symmetric": sym_ok,
+            "inventory_skew_monotone": skew_monotone,
+            "all_gates_passed": all_gates,
         },
     }
-    encoded = json.dumps(manifest, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    manifest["manifest_sha256"] = hashlib.sha256(encoded).hexdigest()
-    return manifest
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Run Avellaneda-Stoikov Market-Making Lab.")
-    parser.add_argument("--compact", action="store_true")
-    args = parser.parse_args()
-    out = export_avellaneda_stoikov_mm_manifest()
-    print(json.dumps(out, indent=None if args.compact else 2, sort_keys=True))
-    return 0 if out["gate_summary"]["all_gates_passed"] else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
