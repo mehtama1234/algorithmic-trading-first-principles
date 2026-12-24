@@ -542,3 +542,8 @@ blockquote.ck-bq p{margin:0;font:italic 400 19px/1.5 var(--font-body);color:var(
 .ck-hero-pic>svg{width:100%;height:auto;max-height:360px}
 .ck-hero-fig figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:500 15px/1.4 var(--font-label);color:var(--on-espresso-muted)}
 .ck-hero-fig figcaption .t{background:var(--paper);color:var(--ink)}
+.cx .s-mid{stroke:var(--muted)}
+
+/* ---------- breadcrumbs: every link a 44 px target with 14 px text ---------- */
+.rs-crumb{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:2px;font-size:max(14px,1em)}
+:where(.rs-crumb,nav[aria-label="Breadcrumb"],.ck-crumbs) a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:max(14px,1em);color:inherit;text-decoration:underline;text-underline-offset:.18em}
