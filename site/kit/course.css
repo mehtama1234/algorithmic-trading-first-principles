@@ -183,7 +183,7 @@ table{font-variant-numeric:tabular-nums}
 .ck-row b{font:500 19px/1.25 var(--font-display)}
 .ck-row span{font-size:16px;line-height:1.45;color:var(--muted)}
 a.ck-row:hover b{color:var(--ink)}
-@media (max-width:700px){.ck-row{grid-template-columns:36px minmax(0,1fr)}.ck-row span{grid-column:2}}
+@media (max-width:700px){.ck-row{grid-template-columns:36px minmax(0,1fr)}.ck-row span:not(.rs-n){grid-column:2}}
 .ck-reveal{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--mark-1)}
 .ck-reveal summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 16px;min-height:44px;font-size:18px;line-height:1.4}
 .ck-reveal summary::-webkit-details-marker{display:none}
@@ -193,6 +193,10 @@ a.ck-row:hover b{color:var(--ink)}
 .ck-reveal>div{padding:0 16px 16px 16px;margin-left:calc(26px + 14px);font-size:17px;line-height:1.55;color:var(--ink);max-width:var(--measure)}
 .ck-reveal>div::before{content:"Answer";display:block;font:600 14px/1.3 var(--font-label);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
 @media (max-width:600px){.ck-reveal summary{grid-template-columns:auto minmax(0,1fr)}.ck-reveal summary::after{grid-column:2}.ck-reveal>div{margin-left:0}}
+/* A question with no leading number: the text takes the wide column, and "Show answer" goes under it on phones */
+.ck-reveal summary:not(:has(.rs-n)){grid-template-columns:minmax(0,1fr) auto}
+.ck-reveal:not(:has(>summary .rs-n))>div{margin-left:0}
+@media (max-width:600px){.ck-reveal summary:not(:has(.rs-n)){grid-template-columns:minmax(0,1fr)}.ck-reveal summary:not(:has(.rs-n))::after{grid-column:1}}
 .ck-sources{margin:0;padding:12px 0 0;border-top:2px solid var(--ink);list-style:none;display:flex;flex-direction:column;gap:6px;font:500 14.5px/1.5 var(--font-label);color:var(--muted)}
 .ck-sources code{font-size:14px}
 .ck-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 40px;font:500 14px/1.5 var(--font-label);color:var(--muted)}
@@ -500,7 +504,7 @@ p .katex,li .katex,td .katex{white-space:nowrap}
 .ck-gal.sc figcaption{font:400 14px/1.3 var(--font-body);color:var(--muted)}.ck-gal.sc figcaption b{display:block;font:600 14px/1.3 var(--font-label);color:var(--ink)}
 .ck-gal.more{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 .ck-gal.more figure>div{aspect-ratio:3/2;color:var(--ink)}.ck-gal.more svg{width:auto;height:auto;max-width:86%;max-height:86%;min-width:34px;min-height:34px}
-.kit-glyph-more{color:var(--ink)}
+.kit-glyph-more{color:inherit}  /* ink is currentColor: the glyph takes its parent's colour, light or dark */
 .ck-roles .disc .kit-glyph{width:24px;height:24px}
 .ck-board .kit-scene,.ck-ba .kit-scene{pointer-events:none}
 /* class-styled parts of two board scenes (the boards' own rules, as tokens) */
@@ -547,3 +551,4 @@ blockquote.ck-bq p{margin:0;font:italic 400 19px/1.5 var(--font-body);color:var(
 /* ---------- breadcrumbs: every link a 44 px target with 14 px text ---------- */
 .rs-crumb{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:2px;font-size:max(14px,1em)}
 :where(.rs-crumb,nav[aria-label="Breadcrumb"],.ck-crumbs) a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:max(14px,1em);color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.ck-img{margin:16px 0}.ck-img img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}.ck-img figcaption{font-size:14px;color:var(--muted);margin-top:6px}
