@@ -115,7 +115,7 @@ figure{margin:0}
 .rs-honest b{color:var(--ink)}
 .rs-media{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .rs-media .rs-mh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--sand);border-bottom:1px solid var(--line);font:600 14px/1.2 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.rs-media .rs-mh span:last-child{color:var(--ink)}
+.rs-media .rs-mh span:last-child:not(.t){color:var(--ink)}
 .rs-media .rs-mb{padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .rs-close{margin:16px calc(-1*var(--rs-px)) calc(-1*var(--rs-pb));padding:44px var(--rs-px) 48px;background:var(--espresso);color:var(--on-espresso);display:flex;flex-direction:column;gap:0}
 .rs-close .eb{color:var(--peach);margin:0 0 10px}

@@ -4,7 +4,9 @@
    or:   KitCharts.mount(element, spec)
    Every chart is drawn at the real pixel width of its box (and redrawn when the box changes),
    so text is never scaled below its set size. Colours come from the tokens through CSS classes.
-   Series differ by line style as well as colour: 1 solid ink, 2 dashed rust, 3 dotted taupe. */
+   Series differ by line style as well as colour: 1 solid ink, 2 dashed brown, 3 dotted taupe.
+   One rust mark per chart (house rule): oneRust() keeps the first rust mark; any further rust fill turns peach
+   and any further rust line turns muted brown, so marks stay distinct. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -50,7 +52,7 @@
     lines.forEach(function (l, i) { S('tspan', { x: x, dy: i ? lh : 0 }, t, l); });
     return t;
   }
-  var STY = [['s-ink', ''], ['s-rust', 'dashed'], ['s-soft', 'dotted']];
+  var STY = [['s-ink', ''], ['s-mid', 'dashed'], ['s-soft', 'dotted']];
   function styleOf(s, i) {
     var col = s.color ? 's-' + s.color : STY[i % 3][0];
     var dash = s.style ? (s.style === 'solid' ? '' : s.style) : STY[i % 3][1];
@@ -191,7 +193,7 @@
     var series = (spec.series || []).map(function (s, i) {
       var pts = sample(s, spec.x.min, spec.x.max);
       S('path', { d: pathOf(pts, X, Y, s.step), class: styleOf(s, i) }, svg);
-      if (s.dots) pts.forEach(function (p) { S('circle', { cx: X(p[0]), cy: Y(p[1]), r: 3.5, class: 'f-' + (s.color || (i % 3 === 1 ? 'rust' : 'ink')) }, svg); });
+      if (s.dots) pts.forEach(function (p) { S('circle', { cx: X(p[0]), cy: Y(p[1]), r: 3.5, class: 'f-' + (s.color || (i % 3 === 1 ? 'mute' : 'ink')) }, svg); });
       if (s.endLabel) { var e = pts[pts.length - 1]; S('text', { x: X(e[0]) + 8, y: Y(e[1]) + 5, class: 'ti halo' }, svg, s.endLabel); }
       if (s.name) legend.push({ name: s.name, cls: styleOf(s, i) });
       return { s: s, pts: pts, i: i };
@@ -227,7 +229,7 @@
         series.forEach(function (c) {
           if (c.s.read === false) return;
           var yv = valueAt(c.s, c.pts, v);
-          S('circle', { cx: X(v), cy: Y(yv), r: 6, class: 'halo f-' + (c.s.color || (c.i % 3 === 1 ? 'rust' : c.i % 3 === 2 ? 'mute' : 'ink')) }, svg);
+          S('circle', { cx: X(v), cy: Y(yv), r: 6, class: 'halo f-' + (c.s.color || (c.i % 3 === 1 ? 'mute' : c.i % 3 === 2 ? 'mute' : 'ink')) }, svg);
           reads.push({ label: c.s.name, value: fmt(yv, c.s.decimals), unit: c.s.unit });
         });
       }
@@ -333,11 +335,11 @@
     (spec.arrows || []).forEach(function (a) {
       var p = function (rc, t) { return [ox + cw * (rc[1] + 0.5), oy + ch * (rc[0] + 0.5)]; };
       var A = p(a.from), Bp = p(a.to), dx = Bp[0] - A[0], dy = Bp[1] - A[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, pad = 30;
-      arrowLine(svg, [[A[0] + ux * pad, A[1] + uy * pad], [Bp[0] - ux * pad, Bp[1] - uy * pad]], a.who === 'col' ? 's s-rust dashed' : 's s-ink');
+      arrowLine(svg, [[A[0] + ux * pad, A[1] + uy * pad], [Bp[0] - ux * pad, Bp[1] - uy * pad]], a.who === 'col' ? 's s-mid dashed' : 's s-ink');
     });
     var Hh = oy + ch * 2 + 12;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
-    return { svg: svg, legend: [{ name: spec.rowPlayer + ' (bottom left number, solid arrow)', cls: 's s-ink' }, { name: spec.colPlayer + ' (top right number, dashed arrow)', cls: 's s-rust dashed' }] };
+    return { svg: svg, legend: [{ name: spec.rowPlayer + ' (bottom left number, solid arrow)', cls: 's s-ink' }, { name: spec.colPlayer + ' (top right number, dashed arrow)', cls: 's s-mid dashed' }] };
   };
 
   /* ---- timeline: rows of segments on a shared time axis ---- */
@@ -549,6 +551,13 @@
   };
 
   /* ---- mounting: slider, lens, readouts, legend, redraw on resize ---- */
+  /* one rust mark per chart: keep the first, turn further rust fills peach and further rust lines muted brown */
+  function oneRust(svg) {
+    var fills = svg.querySelectorAll('.f-rust'), lines = svg.querySelectorAll('.s-rust'), i;
+    for (i = 1; i < fills.length; i++) fills[i].classList.replace('f-rust', 'f-peach');
+    for (i = fills.length ? 0 : 1; i < lines.length; i++) lines[i].classList.replace('s-rust', 's-mid');
+  }
+
   function mount(host, spec) {
     if (!B[spec.type]) { host.textContent = 'Unknown chart type: ' + spec.type; return; }
     host.classList.add('ck-chart'); host.textContent = '';
@@ -581,6 +590,7 @@
       o.svg.setAttribute('width', W);
       box.textContent = ''; box.appendChild(o.svg);
       if (spec.declutter !== false) declutter(o.svg);
+      oneRust(o.svg);
       reads.textContent = '';
       (o.reads || []).forEach(function (r) {
         var d = H('div', {}, reads); H('dt', {}, d, r.label);
