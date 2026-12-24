@@ -520,6 +520,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font: 700 1.45rem/1.2 var(--font-display);
   margin: 0;
 }
+.sd-lab-head > div { min-width: 0; flex: 1 1 16rem; }
+.sd-lab-head .sd-section-kicker { overflow-wrap: anywhere; }
 .sd-badge {
   display: inline-flex;
   align-items: center;
